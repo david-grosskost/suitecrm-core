@@ -6,7 +6,7 @@
 //
 // Two ways to give the password, never printed:
 // - USER_PASSWORD_HASH: the hash SuiteCRM stores (bcrypt of the md5 of the
-//   password, see make user@hash). The password itself never leaves the
+//   password, see make password@hash). The password itself never leaves the
 //   person who chose it: the same one opens every demo (the salesperson).
 // - USER_PASSWORD: the password itself, generated on the server; with
 //   USER_PASSWORD_ONCE=1 it opens one session only, then SuiteCRM asks for a
@@ -53,7 +53,7 @@ $lastName !== '' || fail('USER_LAST_NAME manquant');
 $email === '' || filter_var($email, FILTER_VALIDATE_EMAIL) !== false || fail("USER_EMAIL invalide « $email »");
 ($hash === '') !== ($password === '') || fail('donner USER_PASSWORD_HASH ou USER_PASSWORD, un seul des deux');
 $hash === '' || preg_match('/^\$2[aby]\$\d{2}\$[.\/A-Za-z0-9]{53}$/', $hash) === 1
-    || fail('USER_PASSWORD_HASH invalide (attendu : une empreinte bcrypt, voir make user@hash)');
+    || fail('USER_PASSWORD_HASH invalide (attendu : une empreinte bcrypt, voir make password@hash)');
 $password === '' || strlen($password) >= 12 || fail('USER_PASSWORD trop court (12 caractères au moins)');
 
 if (!defined('sugarEntry')) {

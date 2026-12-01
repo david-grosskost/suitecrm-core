@@ -6,19 +6,19 @@
 # (GitHub secret SALES_PASSWORD_HASH). Typed hidden, twice; nothing is stored.
 # Computed by the PHP of the running app container.
 #
-# @usage make user@hash
+# @usage make password@hash
 set -euo pipefail
 . vendor/david-grosskost/suitecrm-devkit/.make/scripts/lib.sh
 
-load_env user@hash
+load_env password@hash
 container="${APP_SLUG:?APP_SLUG manquant dans .env}-app"
 docker inspect "$container" >/dev/null 2>&1 \
-  || die "user@hash : conteneur $container absent — lancer « make app@start »"
+  || die "password@hash : conteneur $container absent — lancer « make app@start »"
 
 read -rsp "  Mot de passe (12 caractères au moins) : " password; echo
 read -rsp "  Le même, encore : " again; echo
-[ "$password" = "$again" ] || die "user@hash : les deux saisies diffèrent"
-[ "${#password}" -ge 12 ] || die "user@hash : 12 caractères au moins"
+[ "$password" = "$again" ] || die "password@hash : les deux saisies diffèrent"
+[ "${#password}" -ge 12 ] || die "password@hash : 12 caractères au moins"
 
 echo "  Empreinte à copier dans le secret GitHub (une seule ligne) :"
 # The password goes through stdin: neither on a command line nor in the environment.
