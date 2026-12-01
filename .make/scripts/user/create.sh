@@ -23,12 +23,12 @@ USER_PASSWORD_ONCE=""
 if [ -z "$USER_PASSWORD" ]; then
   USER_PASSWORD="$(docker exec "$container" php -r 'echo bin2hex(random_bytes(9));')"
   USER_PASSWORD_ONCE=1
-  shown=1
+  generated=1
 else
   read -rsp "  Le même, encore : " again; echo
   [ "$USER_PASSWORD" = "$again" ] || die "user@create : les deux saisies diffèrent"
   [ "${#USER_PASSWORD}" -ge 12 ] || die "user@create : 12 caractères au moins"
-  shown=""
+  generated=""
 fi
 export USER_PASSWORD USER_PASSWORD_ONCE USER_PASSWORD_HASH=""
 
@@ -38,6 +38,6 @@ run docker exec -u www-data \
   -e USER_PASSWORD_HASH -e USER_PASSWORD -e USER_PASSWORD_ONCE \
   "$container" php /usr/local/share/suitecrm/user.php
 
-if [ -n "$shown" ]; then
+if [ -n "$generated" ]; then
   info "Mot de passe à usage unique : $USER_PASSWORD"
 fi
