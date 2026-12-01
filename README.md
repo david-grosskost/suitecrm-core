@@ -164,6 +164,29 @@ Dans l'image, ce sont `scripts/user.php` et `scripts/logo.php`
 (`/usr/local/share/suitecrm/`), que le workflow de création d'une démo appelle aussi
 sur le serveur.
 
+## Démos pour un client
+
+Dans GitHub, **Actions › Créer une démo › Run workflow** : le nom du client, les
+extensions, le prospect, l'adresse du logo, les données de démo ou non. « Cyclo Simon »
+donne `https://demo-cyclo-simon.david-grosskost.fr`, sur le VPS de l'environnement `demo`,
+avec la dernière version publiée (ou le tag choisi dans « Use workflow from »).
+
+- **Le commercial** y a un compte administrateur, le même partout : son mot de passe
+  n'est écrit nulle part, seule son empreinte est dans le secret `SALES_PASSWORD_HASH`
+  (`make user@password-hash`). Son nom et son adresse : variables `SALES_FIRST_NAME`,
+  `SALES_LAST_NAME`, `SALES_EMAIL` du dépôt.
+- **Le prospect** a un mot de passe à usage unique, gardé sur le serveur, à lui transmettre :
+
+  ```bash
+  sudo -u deploy bash /srv/suitecrm/demo-cyclo-simon/server.sh prospect
+  ```
+
+- **Supprimer** : **Actions › Supprimer une démo**, avec le nom du client et, pour confirmer,
+  celui de la démo (`demo-cyclo-simon`). Données comprises ; jamais `demo-core`.
+
+Le détail est dans la documentation du devkit
+([workflows](https://github.com/david-grosskost/suitecrm-devkit/blob/main/docs/workflows.md#démos-pour-un-client)).
+
 ## Commandes
 
 `make` seul liste toutes les commandes. Elles viennent de
