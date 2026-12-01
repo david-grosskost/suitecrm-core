@@ -31,3 +31,9 @@ parameters:
         -
             identifier: requireOnce.fileNotFound
             path: scripts/packages.php
+        -
+            identifier: requireOnce.fileNotFound
+            path: scripts/user.php
+        -
+            identifier: requireOnce.fileNotFound
+            path: scripts/logo.php

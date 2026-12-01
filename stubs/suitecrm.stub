@@ -15,6 +15,14 @@ class SugarBean
     public function save(bool $check_notify = false): string
     {
     }
+
+    /**
+     * @param array<string, string> $fields_array
+     * @return static|null
+     */
+    public function retrieve_by_string_fields(array $fields_array, bool $encode = true, bool $deleted = true)
+    {
+    }
 }
 
 class Person extends SugarBean
@@ -23,6 +31,34 @@ class Person extends SugarBean
 
 class User extends Person
 {
+    /** @var string */
+    public $user_name;
+
+    /** @var string */
+    public $first_name;
+
+    /** @var string */
+    public $last_name;
+
+    /** @var int|string */
+    public $is_admin;
+
+    /** @var string */
+    public $status;
+
+    /** @var string */
+    public $employee_status;
+
+    /** @var string */
+    public $email1;
+
+    /** @var string|null */
+    public $user_hash;
+
+    public function setNewPassword(string $new_password, string $system_generated = '0'): void
+    {
+    }
+
     /**
      * @param mixed $value
      */
@@ -211,4 +247,26 @@ function mk_temp_dir(string $base_dir, string $prefix = ''): string|false
 /** Unpacks a zip into a directory (include/utils/php_zip_utils.php). */
 function unzip(string $zip_archive, string $zip_dir): bool
 {
+}
+
+class TimeDate
+{
+    public static function getInstance(): self
+    {
+    }
+
+    public function nowDb(): string
+    {
+    }
+}
+
+// modules/Configurator/Configurator.php
+class Configurator
+{
+    /**
+     * @return false|null false when the image is refused
+     */
+    public function saveCompanyLogo(string $path)
+    {
+    }
 }
