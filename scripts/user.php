@@ -103,6 +103,12 @@ $user->status = 'Active';
 $user->employee_status = 'Active';
 // Primary address, saved with the user.
 $user->email1 = $email;
+if ($created) {
+    // A new user without a password makes save() run GeneratePassword.php
+    // (generate a password and e-mail it). A throwaway hash, replaced below,
+    // keeps it off.
+    $user->user_hash = password_hash(bin2hex(random_bytes(16)), PASSWORD_DEFAULT);
+}
 $user->save();
 
 // The same preferences as the first administrator (post-install.php): French
@@ -134,7 +140,7 @@ if ($hash !== '') {
     $kind = 'mot de passe choisi par son titulaire (empreinte)';
 } else {
     $user->setNewPassword($password, $once ? '1' : '0');
-    $kind = $once ? 'mot de passe à usage unique, à changer à la première connexion' : 'mot de passe généré';
+    $kind = $once ? 'mot de passe à usage unique, à changer à la première connexion' : 'mot de passe choisi';
 }
 
 printf("  Administrateur %s %s : %s.\n", $login, $created ? 'créé' : 'mis à jour', $kind);
