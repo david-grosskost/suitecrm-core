@@ -1,0 +1,27 @@
+# Deletes a demo for a client, data included: Actions → Supprimer une démo →
+# Run workflow, with the client's name and, to confirm, the demo's (demo-…).
+# Never demo-core, never a production. Later, the demo builder launches the
+# same through the GitHub API.
+# Keep the version in step with suitecrm-devkit in composer.json.
+name: Supprimer une démo
+
+on:
+  workflow_dispatch:
+    inputs:
+      client:
+        description: "Nom du client, comme à la création (ex. Cyclo Simon)"
+        type: string
+        required: true
+      confirm:
+        description: "Pour confirmer, le nom de la démo (ex. demo-cyclo-simon)"
+        type: string
+        required: true
+
+jobs:
+  delete:
+    permissions: {}
+    uses: david-grosskost/suitecrm-devkit/.github/workflows/demo-delete.yml@v0.31.0
+    with:
+      demo: ${{ inputs.client }}
+      confirm: ${{ inputs.confirm }}
+    secrets: inherit

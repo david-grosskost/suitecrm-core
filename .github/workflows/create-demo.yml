@@ -1,0 +1,85 @@
+# A demo for a client: Actions → Créer une démo → Run workflow. Later, the demo
+# builder launches the same through the GitHub API.
+#
+# « Cyclo Simon » gives https://demo-cyclo-simon.<domain of the demo
+# environment>. The latest release is deployed, or the tag chosen in « Use
+# workflow from ». Then: the extensions chosen, the salesperson (secret
+# SALES_PASSWORD_HASH, variables SALES_FIRST_NAME, SALES_LAST_NAME,
+# SALES_EMAIL), the prospect with a single-use password (read on the server:
+# sudo -u deploy bash /srv/suitecrm/demo-<name>/server.sh prospect), the logo,
+# and the demo data if asked. Safe to run again with the same client.
+# Keep the version in step with suitecrm-devkit in composer.json.
+name: Créer une démo
+
+on:
+  workflow_dispatch:
+    inputs:
+      client:
+        description: "Nom du client (ex. Cyclo Simon : demo-cyclo-simon)"
+        type: string
+        required: true
+      extensions:
+        description: "Extensions séparées par des espaces (ex. custom-theme pwa), vide : aucune de plus"
+        type: string
+        default: ""
+      prospect_first_name:
+        description: Prénom du prospect
+        type: string
+        default: ""
+      prospect_last_name:
+        description: Nom du prospect
+        type: string
+        required: true
+      prospect_email:
+        description: E-mail du prospect
+        type: string
+        required: true
+      logo_url:
+        description: "Adresse https du logo du client (PNG, JPEG ou GIF, 2 Mo au plus), vide : aucun"
+        type: string
+        default: ""
+      demo_data:
+        description: Charger les données de démo
+        type: boolean
+        default: false
+      count:
+        description: "Comptes générés en plus des données de démo (core/volume), de 0 à 1500"
+        type: number
+        default: 0
+
+jobs:
+  deploy:
+    permissions:
+      contents: read
+    uses: david-grosskost/suitecrm-devkit/.github/workflows/deploy.yml@v0.31.0
+    with:
+      environment: demo
+      # A tag chosen in « Use workflow from », else the latest release.
+      version: ${{ github.ref_type == 'tag' && github.ref_name || '' }}
+      demo: ${{ inputs.client }}
+    secrets: inherit
+
+  configure:
+    needs: deploy
+    permissions: {}
+    uses: david-grosskost/suitecrm-devkit/.github/workflows/demo-configure.yml@v0.31.0
+    with:
+      demo: ${{ inputs.client }}
+      extensions: ${{ inputs.extensions }}
+      prospect_first_name: ${{ inputs.prospect_first_name }}
+      prospect_last_name: ${{ inputs.prospect_last_name }}
+      prospect_email: ${{ inputs.prospect_email }}
+      logo_url: ${{ inputs.logo_url }}
+    secrets: inherit
+
+  seed:
+    needs: configure
+    # A string when launched through the API (the demo builder).
+    if: inputs.demo_data == true || inputs.demo_data == 'true'
+    permissions: {}
+    uses: david-grosskost/suitecrm-devkit/.github/workflows/seed.yml@v0.31.0
+    with:
+      environment: demo
+      demo: ${{ inputs.client }}
+      count: ${{ fromJSON(inputs.count) }}
+    secrets: inherit
