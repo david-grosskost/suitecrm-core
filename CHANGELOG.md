@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.28.0](https://github.com/david-grosskost/suitecrm-core/compare/v0.27.2...v0.28.0) (2026-12-01)
+
+
+### Features
+
+* limit the memory of each container ([#106](https://github.com/david-grosskost/suitecrm-core/issues/106)) ([d239b1a](https://github.com/david-grosskost/suitecrm-core/commit/d239b1a1db9f505143a1801173bfd01f87820762))
+
+
+### Bug Fixes
+
+* accept the French language pack republished on 30 November ([#104](https://github.com/david-grosskost/suitecrm-core/issues/104)) ([25a4a0c](https://github.com/david-grosskost/suitecrm-core/commit/25a4a0c52507cdf4df927bc8a21e2564bc2efe11))
+
 ## [0.27.2](https://github.com/david-grosskost/suitecrm-core/compare/v0.27.1...v0.27.2) (2026-11-27)
 
 
