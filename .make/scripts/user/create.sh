@@ -4,7 +4,7 @@
 # empty, a single-use password is generated and shown here, to change at the
 # first login. (The hash of make user@password-hash is for the demo workflow.)
 #
-# The login is USER_NAME, or else the names in kebab case (simon-cyclo).
+# The login is USER_NAME, or else first name dot last name (simon.cyclo).
 #
 # @usage make user@create USER_FIRST_NAME=Simon USER_LAST_NAME=Cyclo \
 #          USER_EMAIL=simon@example.com [USER_NAME=simon]

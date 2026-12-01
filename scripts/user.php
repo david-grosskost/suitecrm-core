@@ -12,8 +12,8 @@
 //   USER_PASSWORD_ONCE=1 it opens one session only, then SuiteCRM asks for a
 //   new one (the prospect).
 //
-// The login is USER_NAME, or else the first and last names in kebab case,
-// without accents: « Hélène Dupont » gives helene-dupont. (SuiteCRM signs in
+// The login is USER_NAME, or else first name dot last name, lowercase and
+// without accents: « Jean-François Dupont » gives jean-francois.dupont. (SuiteCRM signs in
 // by login only, not by e-mail.)
 //
 // Run as www-data inside the app container. Settings come from the environment.
@@ -44,10 +44,9 @@ function setting(string $name): string
 }
 
 /**
- * "Hélène Dupont-Martin" → "helene-dupont-martin": lowercase ASCII, words
- * joined by hyphens.
+ * "Jean-François" → "jean-francois": lowercase ASCII, words joined by hyphens.
  */
-function kebabLogin(string $name): string
+function kebab(string $name): string
 {
     $ascii = function_exists('transliterator_transliterate')
         ? (string) transliterator_transliterate('Any-Latin; Latin-ASCII', $name)
@@ -61,7 +60,7 @@ $lastName = setting('USER_LAST_NAME');
 $lastName !== '' || fail('USER_LAST_NAME manquant');
 $login = setting('USER_NAME');
 if ($login === '') {
-    $login = kebabLogin($firstName . ' ' . $lastName);
+    $login = implode('.', array_filter([kebab($firstName), kebab($lastName)]));
 }
 $email = setting('USER_EMAIL');
 $hash = setting('USER_PASSWORD_HASH');
