@@ -123,6 +123,9 @@ COPY --from=vendor /app/vendor /usr/local/share/suitecrm/database/vendor
 # (scripts/packages.php), where the administrator installs them.
 COPY --from=vendor /app/catalog/ /usr/local/share/suitecrm/extensions/
 COPY scripts/repair.php scripts/packages.php /usr/local/share/suitecrm/
+# Users and logo of an instance: the salesperson and the prospect of a demo,
+# the logo of the client (suitecrm-devkit, deploy/server.sh user|logo).
+COPY scripts/user.php scripts/logo.php /usr/local/share/suitecrm/
 
 COPY .docker/apache/suitecrm.conf /etc/apache2/sites-available/000-default.conf
 COPY .docker/php/suitecrm.ini /usr/local/etc/php/conf.d/suitecrm.ini
