@@ -12,6 +12,10 @@
 //   USER_PASSWORD_ONCE=1 it opens one session only, then SuiteCRM asks for a
 //   new one (the prospect).
 //
+// The login is USER_NAME, or else the first and last names in kebab case,
+// without accents: « Hélène Dupont » gives helene-dupont. (SuiteCRM signs in
+// by login only, not by e-mail.)
+//
 // Run as www-data inside the app container. Settings come from the environment.
 //
 // @usage docker exec -u www-data -e USER_NAME -e USER_FIRST_NAME -e USER_LAST_NAME \
@@ -39,17 +43,33 @@ function setting(string $name): string
     return is_string($value) ? trim($value) : '';
 }
 
-$login = setting('USER_NAME');
+/**
+ * "Hélène Dupont-Martin" → "helene-dupont-martin": lowercase ASCII, words
+ * joined by hyphens.
+ */
+function kebabLogin(string $name): string
+{
+    $ascii = function_exists('transliterator_transliterate')
+        ? (string) transliterator_transliterate('Any-Latin; Latin-ASCII', $name)
+        : (string) iconv('UTF-8', 'ASCII//TRANSLIT//IGNORE', $name);
+
+    return trim((string) preg_replace('/[^a-z0-9]+/', '-', strtolower($ascii)), '-');
+}
+
 $firstName = setting('USER_FIRST_NAME');
 $lastName = setting('USER_LAST_NAME');
+$lastName !== '' || fail('USER_LAST_NAME manquant');
+$login = setting('USER_NAME');
+if ($login === '') {
+    $login = kebabLogin($firstName . ' ' . $lastName);
+}
 $email = setting('USER_EMAIL');
 $hash = setting('USER_PASSWORD_HASH');
 $password = setting('USER_PASSWORD');
 $once = setting('USER_PASSWORD_ONCE') === '1';
 
 preg_match('/^[a-z0-9][a-z0-9._-]{1,59}$/', $login) === 1
-    || fail("USER_NAME invalide « $login » (minuscules, chiffres, point, tiret, 2 à 60 caractères)");
-$lastName !== '' || fail('USER_LAST_NAME manquant');
+    || fail("identifiant invalide « $login » (minuscules, chiffres, point, tiret, 2 à 60 caractères)");
 // SuiteCRM wants an address for every user (forgotten password, notifications).
 filter_var($email, FILTER_VALIDATE_EMAIL) !== false || fail("USER_EMAIL manquant ou invalide « $email »");
 ($hash === '') !== ($password === '') || fail('donner USER_PASSWORD_HASH ou USER_PASSWORD, un seul des deux');

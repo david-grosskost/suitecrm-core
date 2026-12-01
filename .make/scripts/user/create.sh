@@ -4,8 +4,10 @@
 # empty, a single-use password is generated and shown here, to change at the
 # first login. (The hash of make user@password-hash is for the demo workflow.)
 #
-# @usage make user@create USER_NAME=simon USER_FIRST_NAME=Simon USER_LAST_NAME=Cyclo \
-#          USER_EMAIL=simon@example.com
+# The login is USER_NAME, or else the names in kebab case (simon-cyclo).
+#
+# @usage make user@create USER_FIRST_NAME=Simon USER_LAST_NAME=Cyclo \
+#          USER_EMAIL=simon@example.com [USER_NAME=simon]
 set -euo pipefail
 . vendor/david-grosskost/suitecrm-devkit/.make/scripts/lib.sh
 
@@ -13,8 +15,8 @@ load_env user@create
 container="${APP_SLUG:?APP_SLUG manquant dans .env}-app"
 docker inspect "$container" >/dev/null 2>&1 \
   || die "user@create : conteneur $container absent — lancer « make app@start »"
-[ -n "${USER_NAME:-}" ] && [ -n "${USER_LAST_NAME:-}" ] && [ -n "${USER_EMAIL:-}" ] \
-  || die "user@create : indiquer USER_NAME, USER_LAST_NAME et USER_EMAIL, ex. USER_NAME=simon USER_FIRST_NAME=Simon USER_LAST_NAME=Cyclo USER_EMAIL=simon@example.com"
+[ -n "${USER_LAST_NAME:-}" ] && [ -n "${USER_EMAIL:-}" ] \
+  || die "user@create : indiquer USER_LAST_NAME et USER_EMAIL, ex. USER_FIRST_NAME=Simon USER_LAST_NAME=Cyclo USER_EMAIL=simon@example.com"
 
 read -rsp "  Mot de passe (12 caractères au moins), ou Entrée pour un mot de passe à usage unique : " USER_PASSWORD; echo
 USER_PASSWORD_ONCE=""
@@ -37,5 +39,5 @@ run docker exec -u www-data \
   "$container" php /usr/local/share/suitecrm/user.php
 
 if [ -n "$shown" ]; then
-  info "Mot de passe à usage unique de $USER_NAME : $USER_PASSWORD"
+  info "Mot de passe à usage unique : $USER_PASSWORD"
 fi

@@ -3,7 +3,8 @@
 
 USER_SCRIPTS := $(patsubst %/,%,$(dir $(lastword $(MAKEFILE_LIST))))/scripts
 
-# make user@create USER_NAME=simon USER_FIRST_NAME=Simon USER_LAST_NAME=Cyclo USER_EMAIL=…
+# make user@create USER_FIRST_NAME=Simon USER_LAST_NAME=Cyclo USER_EMAIL=… [USER_NAME=simon]
+# Without USER_NAME, the login is the names in kebab case: simon-cyclo.
 # The password is asked for, typed hidden.
 USER_NAME ?=
 USER_FIRST_NAME ?=
