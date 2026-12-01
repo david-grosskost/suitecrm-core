@@ -76,7 +76,7 @@ limite de l'app. Dès qu'une instance a un vrai usage, surveiller :
 
 ```bash
 docker stats --no-stream                                     # consommation actuelle
-docker inspect -f '{{.Name}} {{.State.OOMKilled}}' $(docker ps -aq)   # true : arrêté à sa limite
+docker events --since 168h --until "$(date +%s)" --filter event=oom   # limites atteintes (7 jours)
 ```
 
 Pour changer la limite d'une instance, ajouter la ligne dans son `.env.local` (ex.
