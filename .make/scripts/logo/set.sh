@@ -28,5 +28,7 @@ fi
 target="/tmp/logo.$extension"
 
 run docker cp "$source" "$container:$target"
+# docker cp leaves it to root; SuiteCRM (www-data) rewrites it to clean it.
+docker exec "$container" chown www-data "$target"
 run docker exec -u www-data "$container" php /usr/local/share/suitecrm/logo.php "$target"
 docker exec "$container" rm -f "$target"

@@ -23,6 +23,11 @@ function fail(string $message): never
 $path = $argv[1] ?? '';
 $path !== '' && is_file($path) || fail("image introuvable « $path »");
 filesize($path) <= 2 * 1024 * 1024 || fail('image trop lourde (2 Mo au plus)');
+// SuiteCRM rewrites the image to clean it (verify_image_file): it must be ours.
+is_writable($path) || fail("image non modifiable par www-data « $path »");
+$mime = getimagesize($path)['mime'] ?? '';
+in_array($mime, ['image/png', 'image/jpeg', 'image/gif'], true)
+    || fail('ce fichier n\'est pas une image PNG, JPEG ou GIF' . ($mime !== '' ? " (c'est $mime)" : ''));
 
 if (!defined('sugarEntry')) {
     define('sugarEntry', true);
@@ -36,7 +41,9 @@ $current_user = BeanFactory::getBean('Users', '1');
 
 $configurator = new Configurator();
 if ($configurator->saveCompanyLogo($path) === false) {
-    fail('image refusée (attendu : PNG, JPEG ou GIF) : ' . $configurator->getError());
+    // The checks above passed: what is left is the content scan of SuiteCRM
+    // (text such as <script or <meta inside the file, logged as « Found … »).
+    fail("image refusée par SuiteCRM ($mime) : contenu suspect, à réenregistrer depuis un éditeur d'images");
 }
 
 echo "  Logo de l'instance posé.\n";
