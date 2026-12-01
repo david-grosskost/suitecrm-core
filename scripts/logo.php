@@ -46,4 +46,11 @@ if ($configurator->saveCompanyLogo($path) === false) {
     fail("image refusée par SuiteCRM ($mime) : contenu suspect, à réenregistrer depuis un éditeur d'images");
 }
 
+// SuiteCRM 8 lists the images of the theme once and keeps the list in its
+// cache (ThemeImageService, pool cache.app): without clearing it, the header
+// keeps showing the previous logo.
+$output = [];
+exec('php /var/www/html/bin/console cache:pool:clear cache.app 2>&1', $output, $status);
+$status === 0 || fail("logo posé, mais cache non vidé :\n" . implode("\n", $output));
+
 echo "  Logo de l'instance posé.\n";
