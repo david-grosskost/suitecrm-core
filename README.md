@@ -136,6 +136,34 @@ make composer@update PACKAGES=david-grosskost/suitecrm-ext-<slug>
 après avoir déclaré son dépôt dans `repositories` et l'avoir mise dans
 `require` de `composer.json`.
 
+## Utilisateurs et logo
+
+Pour préparer une démo : un administrateur par personne, et le logo du client.
+
+```bash
+make user@create USER_FIRST_NAME=Simon USER_LAST_NAME=Cyclo USER_EMAIL=simon@example.com
+make logo@set FILE=/f/projects/cyclo-simon.png
+```
+
+- **`user@create`** crée un administrateur, ou le met à jour s'il existe déjà : on peut
+  la relancer sans risque de doublon. L'identifiant de connexion est `prenom.nom`, en
+  minuscules et sans accents (`simon.cyclo`, `jean-francois.dupont`), ou celui donné
+  par `USER_NAME=…`. L'e-mail est obligatoire : SuiteCRM en a besoin pour un mot de
+  passe oublié. Le mot de passe est demandé, masqué, deux fois. Laissé vide, un mot de
+  passe **à usage unique** est généré et affiché : SuiteCRM demande d'en choisir un
+  autre à la première connexion (celui d'un prospect).
+- **`user@password-hash`** donne l'empreinte d'un mot de passe, sans le mot de passe
+  lui-même : c'est elle qu'on met dans le secret GitHub `SALES_PASSWORD_HASH`, pour
+  que le commercial ait le même mot de passe sur toutes les démos.
+- **`logo@set`** pose le logo de l'instance, comme **Administration › Paramètres
+  système** : une image PNG, JPEG ou GIF de 2 Mo au plus. Sous Git Bash, le disque `F:`
+  s'écrit `/f/`. SuiteCRM vérifie l'image et la réenregistre, puis le cache des images
+  du thème est vidé pour que le nouveau logo s'affiche.
+
+Dans l'image, ce sont `scripts/user.php` et `scripts/logo.php`
+(`/usr/local/share/suitecrm/`), que le workflow de création d'une démo appelle aussi
+sur le serveur.
+
 ## Commandes
 
 `make` seul liste toutes les commandes. Elles viennent de
@@ -151,6 +179,9 @@ Composer au premier lancement.
 | `make quality@stan` | Analyse statique PHP |
 | `make test@smoke` | SuiteCRM répond et l'administrateur peut se connecter |
 | `make composer@update` | Mettre à jour les dépendances (`PACKAGES=…`) |
+| `make user@create` | Créer ou mettre à jour un administrateur (voir ci-dessus) |
+| `make user@password-hash` | Empreinte d'un mot de passe, pour un secret GitHub |
+| `make logo@set` | Poser le logo de l'instance (`FILE=…`) |
 
 ## Développer
 
