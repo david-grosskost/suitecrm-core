@@ -55,6 +55,24 @@ tourne jamais sur une base non neutralisée.
 Chaque instance a son Mailpit et son mot de passe : une démo n'ouvre jamais la
 boîte d'une autre.
 
+## Mémoire
+
+Chaque conteneur a une limite de mémoire, tenue par Docker : une instance qui s'emballe
+est arrêtée à sa limite puis redémarrée, sans entraîner le reste du serveur (les autres
+instances, le reverse proxy). Les valeurs par défaut viennent de la consommation de
+`demo-core` au repos, avec de la marge pour une requête lourde (PHP : 512 Mo au plus) :
+
+| Conteneur | Au repos | Limite par défaut | Réglage dans `.env.local` |
+| --- | --- | --- | --- |
+| app | 250 Mo | 1 Go | `APP_MEMORY_LIMIT` |
+| cron | 70 Mo | 768 Mo | `CRON_MEMORY_LIMIT` |
+| db | 300 Mo | 768 Mo | `DB_MEMORY_LIMIT` |
+| mailpit (local, démos) | 10 Mo | 128 Mo | `MAILPIT_MEMORY_LIMIT` |
+
+Une instance ne dépasse donc jamais 2,7 Go environ. Pour changer la limite d'une
+instance, ajouter la ligne dans son `.env.local` (ex. `APP_MEMORY_LIMIT=2g` pour une prod
+chargée), puis la redémarrer. Consommation réelle : `docker stats --no-stream`.
+
 ## Extensions
 
 Les extensions (modèle :

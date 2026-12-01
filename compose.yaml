@@ -1,4 +1,9 @@
 # SuiteCRM: app served through the reverse proxy, schedulers, private MariaDB.
+# Each container has a memory limit: an instance that runs away is held to it
+# (its process is stopped, then restarted), the rest of the server keeps
+# running. Defaults sized on demo-core (at rest: app 250 MB, db 300 MB, cron
+# 70 MB), with room for a heavy request (PHP memory_limit: 512M); set per
+# instance in .env.local (APP_MEMORY_LIMIT, CRON_MEMORY_LIMIT, DB_MEMORY_LIMIT).
 # @usage make app@start
 name: ${APP_SLUG}
 
@@ -17,6 +22,7 @@ services:
   app:
     <<: *suitecrm
     container_name: ${APP_SLUG}-app
+    mem_limit: ${APP_MEMORY_LIMIT:-1g}
     depends_on:
       db:
         condition: service_healthy
@@ -38,6 +44,7 @@ services:
   cron:
     <<: *suitecrm
     container_name: ${APP_SLUG}-cron
+    mem_limit: ${CRON_MEMORY_LIMIT:-768m}
     # Not the app entrypoint: the code sync is the app's job, not the cron's.
     entrypoint: ["suitecrm-cron"]
     command: []
@@ -54,6 +61,7 @@ services:
     # changing series is done by hand, with a backup (see .github/dependabot.yml).
     image: mariadb:11.8
     container_name: ${APP_SLUG}-db
+    mem_limit: ${DB_MEMORY_LIMIT:-768m}
     restart: unless-stopped
     environment:
       MARIADB_DATABASE: ${DB_NAME}
