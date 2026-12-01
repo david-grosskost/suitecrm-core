@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.29.0](https://github.com/david-grosskost/suitecrm-core/compare/v0.28.0...v0.29.0) (2026-12-01)
+
+
+### Features
+
+* create administrators and set the logo of an instance ([#107](https://github.com/david-grosskost/suitecrm-core/issues/107)) ([8a79ce3](https://github.com/david-grosskost/suitecrm-core/commit/8a79ce3ee57d35f71048a68717a8bd8862aba44a))
+
 ## [0.28.0](https://github.com/david-grosskost/suitecrm-core/compare/v0.27.2...v0.28.0) (2026-12-01)
 
 
