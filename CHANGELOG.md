@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.30.0](https://github.com/david-grosskost/suitecrm-core/compare/v0.29.0...v0.30.0) (2026-12-01)
+
+
+### Features
+
+* create and delete a demo for a client from GitHub ([#109](https://github.com/david-grosskost/suitecrm-core/issues/109)) ([971cecb](https://github.com/david-grosskost/suitecrm-core/commit/971cecb0d0886b63745d026c4e8b989c3d8806b4))
+
 ## [0.29.0](https://github.com/david-grosskost/suitecrm-core/compare/v0.28.0...v0.29.0) (2026-12-01)
 
 
