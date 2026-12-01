@@ -50,7 +50,8 @@ $once = setting('USER_PASSWORD_ONCE') === '1';
 preg_match('/^[a-z0-9][a-z0-9._-]{1,59}$/', $login) === 1
     || fail("USER_NAME invalide « $login » (minuscules, chiffres, point, tiret, 2 à 60 caractères)");
 $lastName !== '' || fail('USER_LAST_NAME manquant');
-$email === '' || filter_var($email, FILTER_VALIDATE_EMAIL) !== false || fail("USER_EMAIL invalide « $email »");
+// SuiteCRM wants an address for every user (forgotten password, notifications).
+filter_var($email, FILTER_VALIDATE_EMAIL) !== false || fail("USER_EMAIL manquant ou invalide « $email »");
 ($hash === '') !== ($password === '') || fail('donner USER_PASSWORD_HASH ou USER_PASSWORD, un seul des deux');
 $hash === '' || preg_match('/^\$2[aby]\$\d{2}\$[.\/A-Za-z0-9]{53}$/', $hash) === 1
     || fail('USER_PASSWORD_HASH invalide (attendu : une empreinte bcrypt, voir make user@password-hash)');
@@ -81,10 +82,8 @@ $user->last_name = $lastName;
 $user->is_admin = 1;
 $user->status = 'Active';
 $user->employee_status = 'Active';
-if ($email !== '') {
-    // Primary address, saved with the user.
-    $user->email1 = $email;
-}
+// Primary address, saved with the user.
+$user->email1 = $email;
 $user->save();
 
 // The same preferences as the first administrator (post-install.php): French

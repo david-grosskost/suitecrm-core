@@ -1,12 +1,11 @@
 #!/usr/bin/env bash
 # Creates or updates an administrator of the running instance, by login
-# (scripts/user.php in the image). The hash of a password (make user@password-hash)
-# is asked for: the user then logs in with that password. Left empty, a
-# single-use password is generated and shown here, to change at the first login.
-# Asked, not given on the command line: make would read the $ signs of a hash.
+# (scripts/user.php in the image). Its password is typed hidden, twice; left
+# empty, a single-use password is generated and shown here, to change at the
+# first login. (The hash of make user@password-hash is for the demo workflow.)
 #
 # @usage make user@create USER_NAME=simon USER_FIRST_NAME=Simon USER_LAST_NAME=Cyclo \
-#          [USER_EMAIL=simon@example.com]
+#          USER_EMAIL=simon@example.com
 set -euo pipefail
 . vendor/david-grosskost/suitecrm-devkit/.make/scripts/lib.sh
 
@@ -14,15 +13,22 @@ load_env user@create
 container="${APP_SLUG:?APP_SLUG manquant dans .env}-app"
 docker inspect "$container" >/dev/null 2>&1 \
   || die "user@create : conteneur $container absent — lancer « make app@start »"
-[ -n "${USER_NAME:-}" ] && [ -n "${USER_LAST_NAME:-}" ] \
-  || die "user@create : indiquer au moins USER_NAME et USER_LAST_NAME, ex. USER_NAME=simon USER_FIRST_NAME=Simon USER_LAST_NAME=Cyclo"
+[ -n "${USER_NAME:-}" ] && [ -n "${USER_LAST_NAME:-}" ] && [ -n "${USER_EMAIL:-}" ] \
+  || die "user@create : indiquer USER_NAME, USER_LAST_NAME et USER_EMAIL, ex. USER_NAME=simon USER_FIRST_NAME=Simon USER_LAST_NAME=Cyclo USER_EMAIL=simon@example.com"
 
-read -rp "  Empreinte du mot de passe (make user@password-hash), ou Entrée pour un mot de passe à usage unique : " USER_PASSWORD_HASH
-export USER_PASSWORD_HASH USER_PASSWORD="" USER_PASSWORD_ONCE=""
-if [ -z "$USER_PASSWORD_HASH" ]; then
+read -rsp "  Mot de passe (12 caractères au moins), ou Entrée pour un mot de passe à usage unique : " USER_PASSWORD; echo
+USER_PASSWORD_ONCE=""
+if [ -z "$USER_PASSWORD" ]; then
   USER_PASSWORD="$(docker exec "$container" php -r 'echo bin2hex(random_bytes(9));')"
   USER_PASSWORD_ONCE=1
+  shown=1
+else
+  read -rsp "  Le même, encore : " again; echo
+  [ "$USER_PASSWORD" = "$again" ] || die "user@create : les deux saisies diffèrent"
+  [ "${#USER_PASSWORD}" -ge 12 ] || die "user@create : 12 caractères au moins"
+  shown=""
 fi
+export USER_PASSWORD USER_PASSWORD_ONCE USER_PASSWORD_HASH=""
 
 # Values passed by name (-e KEY): none appears in the command shown.
 run docker exec -u www-data \
@@ -30,6 +36,6 @@ run docker exec -u www-data \
   -e USER_PASSWORD_HASH -e USER_PASSWORD -e USER_PASSWORD_ONCE \
   "$container" php /usr/local/share/suitecrm/user.php
 
-if [ -n "$USER_PASSWORD" ]; then
+if [ -n "$shown" ]; then
   info "Mot de passe à usage unique de $USER_NAME : $USER_PASSWORD"
 fi
