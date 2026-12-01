@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Creates or updates an administrator of the running instance, by login
-# (scripts/user.php in the image). The hash of a password (make password@hash)
+# (scripts/user.php in the image). The hash of a password (make user@password-hash)
 # is asked for: the user then logs in with that password. Left empty, a
 # single-use password is generated and shown here, to change at the first login.
 # Asked, not given on the command line: make would read the $ signs of a hash.
@@ -17,7 +17,7 @@ docker inspect "$container" >/dev/null 2>&1 \
 [ -n "${USER_NAME:-}" ] && [ -n "${USER_LAST_NAME:-}" ] \
   || die "user@create : indiquer au moins USER_NAME et USER_LAST_NAME, ex. USER_NAME=simon USER_FIRST_NAME=Simon USER_LAST_NAME=Cyclo"
 
-read -rp "  Empreinte du mot de passe (make password@hash), ou Entrée pour un mot de passe à usage unique : " USER_PASSWORD_HASH
+read -rp "  Empreinte du mot de passe (make user@password-hash), ou Entrée pour un mot de passe à usage unique : " USER_PASSWORD_HASH
 export USER_PASSWORD_HASH USER_PASSWORD="" USER_PASSWORD_ONCE=""
 if [ -z "$USER_PASSWORD_HASH" ]; then
   USER_PASSWORD="$(docker exec "$container" php -r 'echo bin2hex(random_bytes(9));')"

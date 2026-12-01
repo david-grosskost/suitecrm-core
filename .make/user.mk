@@ -11,9 +11,15 @@ USER_LAST_NAME ?=
 USER_EMAIL ?=
 export USER_NAME USER_FIRST_NAME USER_LAST_NAME USER_EMAIL
 
-.PHONY: user@create
+.PHONY: user@create user@password-hash
 
 # Creates or updates an administrator: with the hash of its password (make
-# password@hash), its own; without, a single-use password, generated and shown.
+# user@password-hash), its own; without, a single-use password, generated and shown.
 user@create:
 	@$(USER_SCRIPTS)/user/create.sh
+
+# Hash of a password, as SuiteCRM stores it: for the salesperson of the demos
+# (GitHub secret SALES_PASSWORD_HASH), or make user@create. The password is
+# typed hidden, never stored.
+user@password-hash:
+	@$(USER_SCRIPTS)/user/password-hash.sh
