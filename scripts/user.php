@@ -89,6 +89,7 @@ global $sugar_config, $current_user;
 $current_user = BeanFactory::getBean('Users', '1');
 
 $user = BeanFactory::newBean('Users');
+$user instanceof User || fail('module Users introuvable');
 $found = $user->retrieve_by_string_fields(['user_name' => $login]);
 $created = !$found instanceof User;
 if (!$created) {
@@ -135,7 +136,7 @@ if ($hash !== '') {
         "UPDATE users SET user_hash = %s, system_generated_password = '0', pwd_last_changed = %s WHERE id = %s",
         $db->quoted($hash),
         $db->quoted($now),
-        $db->quoted($user->id),
+        $db->quoted((string) $user->id),
     ));
     $kind = 'mot de passe choisi par son titulaire (empreinte)';
 } else {
