@@ -69,9 +69,18 @@ instances, le reverse proxy). Les valeurs par défaut viennent de la consommatio
 | db | 300 Mo | 768 Mo | `DB_MEMORY_LIMIT` |
 | mailpit (local, démos) | 10 Mo | 128 Mo | `MAILPIT_MEMORY_LIMIT` |
 
-Une instance ne dépasse donc jamais 2,7 Go environ. Pour changer la limite d'une
-instance, ajouter la ligne dans son `.env.local` (ex. `APP_MEMORY_LIMIT=2g` pour une prod
-chargée), puis la redémarrer. Consommation réelle : `docker stats --no-stream`.
+Une instance ne dépasse donc jamais 2,7 Go environ. Ces valeurs sont un **point de
+départ**, mesuré sans utilisateurs réels : chaque requête en cours ajoute sa mémoire
+(jusqu'à 512 Mo pour une requête lourde), et plusieurs en même temps peuvent dépasser la
+limite de l'app. Dès qu'une instance a un vrai usage, surveiller :
+
+```bash
+docker stats --no-stream                                     # consommation actuelle
+docker inspect -f '{{.Name}} {{.State.OOMKilled}}' $(docker ps -aq)   # true : arrêté à sa limite
+```
+
+Pour changer la limite d'une instance, ajouter la ligne dans son `.env.local` (ex.
+`APP_MEMORY_LIMIT=2g` pour une prod chargée), puis la redémarrer.
 
 ## Extensions
 
