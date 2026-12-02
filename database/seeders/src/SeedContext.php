@@ -78,7 +78,13 @@ final class SeedContext
     {
         $id = self::id($module, $key);
 
-        $bean = \BeanFactory::getBean($module, $id);
+        // Deleted records too (unseed.php marks them deleted, SuiteCRM keeps
+        // them): such a record is brought back, never inserted again with
+        // the same id (the database refuses it).
+        $bean = \BeanFactory::getBean($module, $id, [], false);
+        if ($bean instanceof \SugarBean && !empty($bean->id) && (int) $bean->deleted === 1) {
+            $bean->deleted = 0;
+        }
         if (!$bean instanceof \SugarBean || empty($bean->id)) {
             $bean = \BeanFactory::newBean($module);
             if (!$bean instanceof \SugarBean) {
