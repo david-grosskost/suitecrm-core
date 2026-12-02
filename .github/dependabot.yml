@@ -1,8 +1,9 @@
 # Opens a pull request when a newer version of a dependency is released, every
 # week. Prefixes follow Conventional Commits (the pull request title becomes
 # the commit on main, read by release-please):
-# - fix(deps): what ends up in the image or on the server (Faker, Mailpit,
-#   MariaDB), so that the update is released and deployed;
+# - fix(deps): what ends up in the image or on the server (Faker), so that
+#   the update is released and deployed; the images of an instance (Mailpit,
+#   MariaDB) are those of the devkit's compose files (instance/);
 # - build(deps): development tools only, no release.
 # suitecrm-devkit is left out: its version moves in composer.json and in the
 # workflows together, by hand (see the workflows' comments).
@@ -22,18 +23,3 @@ updates:
       prefix-development: build
       include: scope
 
-  - package-ecosystem: docker-compose
-    directory: /
-    schedule:
-      interval: weekly
-    ignore:
-      # The database: its data files cannot go back to an older series, and
-      # the newer series are often rolling (short support). Moved by hand,
-      # from one LTS to the next, after a backup.
-      - dependency-name: mariadb
-    groups:
-      minor-and-patch:
-        update-types: [minor, patch]
-    commit-message:
-      prefix: fix
-      include: scope

@@ -197,6 +197,15 @@ extensions. L'image du core lui fournit pour cela, dans `/usr/local/share/suitec
 `catalog-merge.php` (le fusionne avec celui du core : la version du client remplace celle du
 core, les autres extensions restent) et `suitecrm-version`.
 
+## Fichiers de l'instance
+
+Les fichiers Compose (`compose.yaml` et ses variantes local, demo, prod), le modèle
+`.env.local.example` et les commandes `db@seed`, `db@unseed`, `user@…`, `logo@set`,
+`extensions@…` viennent du devkit (son dossier `instance/` et ses commandes), partagés avec
+les projets clients : le core ne garde que son image (Dockerfile, scripts de l'image,
+données de démo) et ses traductions. Les limites de mémoire ci-dessus se règlent donc dans
+`.env.local`, jamais dans un fichier Compose du projet.
+
 ## Commandes
 
 `make` seul liste toutes les commandes. Elles viennent de

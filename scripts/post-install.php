@@ -6,7 +6,7 @@
 // Runs once, at install, as www-data, after the base configuration is appended.
 //
 // With ADMIN_PASSWORD_ONCE=1 (demo and prod, see compose.demo.yaml and
-// compose.prod.yaml), the password of .env.local opens one session only:
+// compose.prod.yaml of the devkit, instance/), the password of .env.local opens one session only:
 // SuiteCRM asks the administrator for a new one at the first login. In local,
 // it stays valid (make test@smoke logs in with it).
 //
