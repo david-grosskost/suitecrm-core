@@ -126,6 +126,12 @@ COPY scripts/repair.php scripts/packages.php /usr/local/share/suitecrm/
 # Users and logo of an instance: the salesperson and the prospect of a demo,
 # the logo of the client (suitecrm-devkit, deploy/server.sh user|logo).
 COPY scripts/user.php scripts/logo.php /usr/local/share/suitecrm/
+# Base of the client projects (suitecrm-client-template): what their image
+# build needs to add their own versions of the extensions to this catalogue
+# (extensions-catalog.php, then catalog-merge.php), and the SuiteCRM version
+# their extensions are checked against.
+COPY scripts/extensions-catalog.php scripts/catalog-merge.php /usr/local/share/suitecrm/build/
+RUN echo "$SUITECRM_VERSION" > /usr/local/share/suitecrm/build/suitecrm-version
 
 COPY .docker/apache/suitecrm.conf /etc/apache2/sites-available/000-default.conf
 COPY .docker/php/suitecrm.ini /usr/local/etc/php/conf.d/suitecrm.ini

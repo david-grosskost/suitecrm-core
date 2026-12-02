@@ -12,7 +12,17 @@ class SugarBean
     /** @var bool */
     public $new_with_id = false;
 
+    /** @var string */
+    public $table_name = '';
+
+    /** @var int|string 1 once marked deleted (mark_deleted) */
+    public $deleted = 0;
+
     public function save(bool $check_notify = false): string
+    {
+    }
+
+    public function mark_deleted(string $id): void
     {
     }
 

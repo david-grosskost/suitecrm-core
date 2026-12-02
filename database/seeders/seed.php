@@ -56,6 +56,7 @@ try {
         }
     }
     $seeders = Runner::order(Runner::discover($directories), $only);
+    SeedContext::createRegister();
     $seed = new SeedContext();
     foreach ($seeders as $seeder) {
         $before = $seed->saved();

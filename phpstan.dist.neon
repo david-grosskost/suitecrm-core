@@ -27,6 +27,9 @@ parameters:
             path: database/seeders/seed.php
         -
             identifier: requireOnce.fileNotFound
+            path: database/seeders/unseed.php
+        -
+            identifier: requireOnce.fileNotFound
             path: scripts/repair.php
         -
             identifier: requireOnce.fileNotFound

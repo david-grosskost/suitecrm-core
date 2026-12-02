@@ -187,6 +187,16 @@ avec la dernière version publiée (ou le tag choisi dans « Use workflow from �
 Le détail est dans la documentation du devkit
 ([workflows](https://github.com/david-grosskost/suitecrm-devkit/blob/main/docs/workflows.md#démos-pour-un-client)).
 
+## Image de base des projets clients
+
+La prod d'un client a son propre dépôt (`suitecrm-client-<client>`, créé depuis
+suitecrm-client-template) : son image part de celle du core
+(`FROM ghcr.io/david-grosskost/suitecrm-core:<version>`) et n'y ajoute que ses versions des
+extensions. L'image du core lui fournit pour cela, dans `/usr/local/share/suitecrm/build/` :
+`extensions-catalog.php` (fabrique le catalogue des extensions du client),
+`catalog-merge.php` (le fusionne avec celui du core : la version du client remplace celle du
+core, les autres extensions restent) et `suitecrm-version`.
+
 ## Commandes
 
 `make` seul liste toutes les commandes. Elles viennent de
@@ -205,6 +215,7 @@ Composer au premier lancement.
 | `make user@create` | Créer ou mettre à jour un administrateur (voir ci-dessus) |
 | `make user@password-hash` | Empreinte d'un mot de passe, pour un secret GitHub |
 | `make logo@set` | Poser le logo de l'instance (`FILE=…`) |
+| `make db@unseed` | Retirer les données de démo, et elles seules (`database/README.md`) |
 
 ## Développer
 
