@@ -20,7 +20,7 @@ on:
 jobs:
   delete:
     permissions: {}
-    uses: david-grosskost/suitecrm-devkit/.github/workflows/demo-delete.yml@v0.31.0
+    uses: david-grosskost/suitecrm-devkit/.github/workflows/demo-delete.yml@v0.32.0
     with:
       demo: ${{ inputs.client }}
       confirm: ${{ inputs.confirm }}
