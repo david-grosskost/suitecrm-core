@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "3dd3bcaaf10efea3fe02e4f4af714ff8",
+    "content-hash": "fc0ca8517e24e17056f56910dd31a2b2",
     "packages": [
         {
             "name": "composer/semver",
@@ -784,16 +784,16 @@
         },
         {
             "name": "david-grosskost/suitecrm-devkit",
-            "version": "dev-feat/instance-files",
+            "version": "v0.32.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/david-grosskost/suitecrm-devkit",
-                "reference": "c958b4e96b7802dc77e3372f794ffa49d6e13d4b"
+                "reference": "dd843316a8ac5cdf76a258d59aeb80527b52e1b5"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/david-grosskost/suitecrm-devkit/zipball/c958b4e96b7802dc77e3372f794ffa49d6e13d4b",
-                "reference": "c958b4e96b7802dc77e3372f794ffa49d6e13d4b",
+                "url": "https://api.github.com/repos/david-grosskost/suitecrm-devkit/zipball/dd843316a8ac5cdf76a258d59aeb80527b52e1b5",
+                "reference": "dd843316a8ac5cdf76a258d59aeb80527b52e1b5",
                 "shasum": ""
             },
             "require": {
@@ -807,7 +807,7 @@
                 "proprietary"
             ],
             "description": "Shared tooling of the SuiteCRM projects: make commands, Git hooks, quality configs, CI workflows.",
-            "time": "2026-12-02T09:11:09+00:00"
+            "time": "2026-12-02T09:24:08+00:00"
         },
         {
             "name": "ergebnis/agent-detector",
@@ -5092,18 +5092,9 @@
             "time": "2026-10-23T17:06:53+00:00"
         }
     ],
-    "aliases": [
-        {
-            "package": "david-grosskost/suitecrm-devkit",
-            "version": "dev-feat/instance-files",
-            "alias": "0.32.0",
-            "alias_normalized": "0.32.0.0"
-        }
-    ],
+    "aliases": [],
     "minimum-stability": "stable",
-    "stability-flags": {
-        "david-grosskost/suitecrm-devkit": 20
-    },
+    "stability-flags": {},
     "prefer-stable": false,
     "prefer-lowest": false,
     "platform": {},
@@ -5111,5 +5102,5 @@
     "platform-overrides": {
         "php": "8.4.27"
     },
-    "plugin-api-version": "2.6.0"
+    "plugin-api-version": "2.11.0"
 }
