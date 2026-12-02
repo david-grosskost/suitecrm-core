@@ -78,13 +78,20 @@ final class SeedContext
     {
         $id = self::id($module, $key);
 
-        // Deleted records too (unseed.php marks them deleted, SuiteCRM keeps
-        // them): such a record is brought back, never inserted again with
-        // the same id (the database refuses it).
-        $bean = \BeanFactory::getBean($module, $id, [], false);
-        if ($bean instanceof \SugarBean && !empty($bean->id) && (int) $bean->deleted === 1) {
-            $bean->deleted = 0;
+        // A record unseed.php removed is only marked deleted (SuiteCRM keeps
+        // it): brought back here, in its table, since save() never writes
+        // that mark, and inserting the same id again is refused.
+        $empty = \BeanFactory::newBean($module);
+        if ($empty instanceof \SugarBean && $empty->table_name !== '') {
+            $db = \DBManagerFactory::getInstance();
+            $db->query(sprintf(
+                'UPDATE %s SET deleted = 0 WHERE id = %s AND deleted = 1',
+                $empty->table_name,
+                $db->quoted($id),
+            ));
         }
+
+        $bean = \BeanFactory::getBean($module, $id);
         if (!$bean instanceof \SugarBean || empty($bean->id)) {
             $bean = \BeanFactory::newBean($module);
             if (!$bean instanceof \SugarBean) {
