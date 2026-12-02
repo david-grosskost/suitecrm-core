@@ -1,7 +1,7 @@
 <?php
 
 // Keeps every email of a non-prod instance inside it. Local and demo send
-// everything to Mailpit (compose.local.yaml, compose.demo.yaml): nothing ever
+// everything to Mailpit (compose.local.yaml, compose.demo.yaml of the devkit, instance/): nothing ever
 // reaches a real inbox. Prod sets no MAIL_SMTP_HOST, so this script never runs
 // there and the administrator configures the real server.
 //

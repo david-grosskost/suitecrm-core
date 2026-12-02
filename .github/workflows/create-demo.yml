@@ -51,7 +51,7 @@ jobs:
   deploy:
     permissions:
       contents: read
-    uses: david-grosskost/suitecrm-devkit/.github/workflows/deploy.yml@v0.31.0
+    uses: david-grosskost/suitecrm-devkit/.github/workflows/deploy.yml@v0.32.0
     with:
       environment: demo
       # A tag chosen in « Use workflow from », else the latest release.
@@ -62,7 +62,7 @@ jobs:
   configure:
     needs: deploy
     permissions: {}
-    uses: david-grosskost/suitecrm-devkit/.github/workflows/demo-configure.yml@v0.31.0
+    uses: david-grosskost/suitecrm-devkit/.github/workflows/demo-configure.yml@v0.32.0
     with:
       demo: ${{ inputs.client }}
       extensions: ${{ inputs.extensions }}
@@ -77,7 +77,7 @@ jobs:
     # A string when launched through the API (the demo builder).
     if: inputs.demo_data == true || inputs.demo_data == 'true'
     permissions: {}
-    uses: david-grosskost/suitecrm-devkit/.github/workflows/seed.yml@v0.31.0
+    uses: david-grosskost/suitecrm-devkit/.github/workflows/seed.yml@v0.32.0
     with:
       environment: demo
       demo: ${{ inputs.client }}
