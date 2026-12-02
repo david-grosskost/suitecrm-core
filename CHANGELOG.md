@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.31.0](https://github.com/david-grosskost/suitecrm-core/compare/v0.30.0...v0.31.0) (2026-12-02)
+
+
+### Features
+
+* base image for client projects, remove the demo data ([#112](https://github.com/david-grosskost/suitecrm-core/issues/112)) ([6b6904f](https://github.com/david-grosskost/suitecrm-core/commit/6b6904f7237379fe75f494ffb2df044591bfec8e))
+
 ## [0.30.0](https://github.com/david-grosskost/suitecrm-core/compare/v0.29.0...v0.30.0) (2026-12-01)
 
 
