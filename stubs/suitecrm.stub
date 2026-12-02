@@ -16,6 +16,10 @@ class SugarBean
     {
     }
 
+    public function mark_deleted(string $id): void
+    {
+    }
+
     /**
      * @param array<string, string> $fields_array
      * @return static|null

@@ -35,6 +35,20 @@ Le serveur est sauvegardé juste avant (étiquette `pre-seed`) : le résumé du 
 la commande pour revenir en arrière. Refusé pour la prod, sur GitHub comme sur le serveur.
 Plus tard, l'interface commerciale (demo-manager) lancera ce même workflow.
 
+### Retirer les données de démo
+
+```bash
+make db@unseed
+```
+
+Chaque fiche créée par `db@seed` est notée dans la table `seed_records` (hors des tables
+de SuiteCRM, qu'une réparation ne touche pas). `db@unseed` supprime ces fiches-là, et elles
+seules, comme le fait SuiteCRM (la fiche et ses liens) : ce qui a été saisi à la main reste,
+même rattaché à une fiche de démo (il perd seulement ce lien). C'est l'étape du passage
+d'une démo en prod : les saisies du prospect sont gardées, les données de démo partent.
+Sans risque à relancer. Une démo chargée avant ce registre (core 0.30.0 et avant) n'a rien
+à retirer : la recharger d'abord avec `db@seed` remplit le registre.
+
 ### Ce que contient `core`
 
 | Seeder | Données |

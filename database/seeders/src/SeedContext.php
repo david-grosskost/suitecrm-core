@@ -5,10 +5,15 @@ declare(strict_types=1);
 namespace SuiteCrmCore\Seed;
 
 /**
- * What a seeder uses to write its records: stable ids, create-or-update.
+ * What a seeder uses to write its records: stable ids, create-or-update, and
+ * the register of the records written (table seed_records), which
+ * unseed.php reads to remove the demo data, and only it.
  */
 final class SeedContext
 {
+    /** Register of the records the seeders created: unseed.php removes these. */
+    public const REGISTER = 'seed_records';
+
     private int $saved = 0;
 
     /** @var array<string, int>|null Probability of each sales stage, read once. */
@@ -89,8 +94,36 @@ final class SeedContext
         }
         $bean->save();
         ++$this->saved;
+        self::register($module, $id);
 
         return $id;
+    }
+
+    /**
+     * Creates the register of the seeded records, if it is not there yet.
+     * Outside SuiteCRM's own tables: a repair leaves it alone.
+     */
+    public static function createRegister(): void
+    {
+        \DBManagerFactory::getInstance()->query(
+            'CREATE TABLE IF NOT EXISTS ' . self::REGISTER . ' ('
+            . 'module VARCHAR(100) NOT NULL, '
+            . 'record_id CHAR(36) NOT NULL, '
+            . 'seeded_at DATETIME NOT NULL, '
+            . 'PRIMARY KEY (module, record_id))',
+        );
+    }
+
+    /** Notes a record in the register (once, whatever the runs). */
+    private static function register(string $module, string $id): void
+    {
+        $db = \DBManagerFactory::getInstance();
+        $db->query(sprintf(
+            'INSERT IGNORE INTO %s (module, record_id, seeded_at) VALUES (%s, %s, UTC_TIMESTAMP())',
+            self::REGISTER,
+            $db->quoted($module),
+            $db->quoted($id),
+        ));
     }
 
     /**
