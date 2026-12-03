@@ -85,16 +85,16 @@
         },
         {
             "name": "david-grosskost/suitecrm-ext-custom-theme",
-            "version": "v0.3.1",
+            "version": "v0.3.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/david-grosskost/suitecrm-ext-custom-theme",
-                "reference": "ef848cfca6294b215bf7300231d97dadc29ac081"
+                "reference": "6d999d2de282ca5a65e878905cb9581445fbae7c"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/david-grosskost/suitecrm-ext-custom-theme/zipball/ef848cfca6294b215bf7300231d97dadc29ac081",
-                "reference": "ef848cfca6294b215bf7300231d97dadc29ac081",
+                "url": "https://api.github.com/repos/david-grosskost/suitecrm-ext-custom-theme/zipball/6d999d2de282ca5a65e878905cb9581445fbae7c",
+                "reference": "6d999d2de282ca5a65e878905cb9581445fbae7c",
                 "shasum": ""
             },
             "require": {
@@ -114,7 +114,7 @@
                 "proprietary"
             ],
             "description": "Rail vertical et couleurs de l'entreprise pour SuiteCRM 8.",
-            "time": "2026-11-27T10:00:49+00:00"
+            "time": "2026-12-02T21:25:05+00:00"
         },
         {
             "name": "david-grosskost/suitecrm-ext-french-company-fields",
@@ -5102,5 +5102,5 @@
     "platform-overrides": {
         "php": "8.4.27"
     },
-    "plugin-api-version": "2.11.0"
+    "plugin-api-version": "2.9.0"
 }
