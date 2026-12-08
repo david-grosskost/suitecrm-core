@@ -221,23 +221,23 @@
         },
         {
             "name": "david-grosskost/suitecrm-ext-french-locale",
-            "version": "v0.1.1",
+            "version": "v0.1.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/david-grosskost/suitecrm-ext-french-locale",
-                "reference": "23a91655c9a9be62df55e963a44452b072919a45"
+                "reference": "e749dd3b83646c2cb49c3eca7b2838bc5bbfb97f"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/david-grosskost/suitecrm-ext-french-locale/zipball/23a91655c9a9be62df55e963a44452b072919a45",
-                "reference": "23a91655c9a9be62df55e963a44452b072919a45",
+                "url": "https://api.github.com/repos/david-grosskost/suitecrm-ext-french-locale/zipball/e749dd3b83646c2cb49c3eca7b2838bc5bbfb97f",
+                "reference": "e749dd3b83646c2cb49c3eca7b2838bc5bbfb97f",
                 "shasum": ""
             },
             "require": {
                 "php": ">=8.4"
             },
             "require-dev": {
-                "david-grosskost/suitecrm-devkit": "^0.26"
+                "david-grosskost/suitecrm-devkit": "^0.29"
             },
             "type": "suitecrm-extension",
             "autoload-dev": {
@@ -250,7 +250,7 @@
                 "proprietary"
             ],
             "description": "Compléments du pack de langue français et réglages français par défaut pour SuiteCRM 8.",
-            "time": "2026-11-25T17:21:32+00:00"
+            "time": "2026-12-08T08:36:21+00:00"
         },
         {
             "name": "david-grosskost/suitecrm-ext-login-background",
