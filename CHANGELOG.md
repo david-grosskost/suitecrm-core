@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.31.2](https://github.com/david-grosskost/suitecrm-core/compare/v0.31.1...v0.31.2) (2026-12-08)
+
+
+### Bug Fixes
+
+* **deps:** bump david-grosskost/suitecrm-ext-french-locale from 0.1.1 to 0.1.2 in the minor-and-patch group ([#118](https://github.com/david-grosskost/suitecrm-core/issues/118)) ([f085141](https://github.com/david-grosskost/suitecrm-core/commit/f085141a6c95677f20dbcf04180897419f3f54a6))
+
 ## [0.31.1](https://github.com/david-grosskost/suitecrm-core/compare/v0.31.0...v0.31.1) (2026-12-08)
 
 
