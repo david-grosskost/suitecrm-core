@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.31.1](https://github.com/david-grosskost/suitecrm-core/compare/v0.31.0...v0.31.1) (2026-12-08)
+
+
+### Bug Fixes
+
+* **deps:** bump david-grosskost/suitecrm-ext-custom-theme from 0.3.1 to 0.3.3 in the minor-and-patch group across 1 directory ([#115](https://github.com/david-grosskost/suitecrm-core/issues/115)) ([87cf0b1](https://github.com/david-grosskost/suitecrm-core/commit/87cf0b1885fed1c37ac9000513066c7ccf45668c))
+
 ## [0.31.0](https://github.com/david-grosskost/suitecrm-core/compare/v0.30.0...v0.31.0) (2026-12-02)
 
 
