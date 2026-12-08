@@ -1,6 +1,7 @@
 # Manual deployment of a release: Actions → Deploy → Run workflow, choose the
 # tag of the release (e.g. v0.2.0) in "Use workflow from" and the environment.
-# production waits for the approval of its reviewer, and accepts only v* tags.
+# The core has no production (only demo-core): client productions live in
+# their own repositories (suitecrm-client-<client>).
 # Keep the version in step with suitecrm-devkit in composer.json.
 name: Deploy
 
