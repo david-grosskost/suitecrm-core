@@ -1,0 +1,29 @@
+# Harmless workflow for the suite-manager to check its link with GitHub:
+# it touches no server and no demo. Launched from the suite-manager
+# (GitHub API) or by hand: Actions → Essai du suite-manager → Run workflow.
+name: Essai du suite-manager
+
+on:
+  workflow_dispatch:
+    inputs:
+      message:
+        description: "Texte à afficher dans le journal"
+        type: string
+        required: false
+        default: "Bonjour depuis le suite-manager"
+
+permissions: {}
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Afficher le message
+        env:
+          MESSAGE: ${{ inputs.message }}
+        run: echo "$MESSAGE"
+      - name: Attendre un peu, pour voir le suivi en direct
+        run: sleep 30
+      - name: Terminer
+        run: echo "Lien avec le suite-manager vérifié."
