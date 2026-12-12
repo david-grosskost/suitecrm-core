@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.32.0](https://github.com/david-grosskost/suitecrm-core/compare/v0.31.2...v0.32.0) (2026-12-12)
+
+
+### Features
+
+* take a demo's server and prospect hash from the suite-manager ([#122](https://github.com/david-grosskost/suitecrm-core/issues/122)) ([19a3815](https://github.com/david-grosskost/suitecrm-core/commit/19a381564c62ed053bd9f2bd93173bc707f13750))
+
 ## [0.31.2](https://github.com/david-grosskost/suitecrm-core/compare/v0.31.1...v0.31.2) (2026-12-08)
 
 
