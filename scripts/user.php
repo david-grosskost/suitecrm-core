@@ -8,9 +8,10 @@
 // - USER_PASSWORD_HASH: the hash SuiteCRM stores (bcrypt of the md5 of the
 //   password, see make user@password-hash). The password itself never leaves the
 //   person who chose it: the same one opens every demo (the salesperson).
-// - USER_PASSWORD: the password itself, generated on the server; with
-//   USER_PASSWORD_ONCE=1 it opens one session only, then SuiteCRM asks for a
-//   new one (the prospect).
+// - USER_PASSWORD: the password itself, generated on the server.
+// With USER_PASSWORD_ONCE=1, either opens one session only, then SuiteCRM asks
+// for a new one (the prospect: generated on the server, or by the
+// suite-manager, which sends only its hash).
 //
 // The login is USER_NAME, or else first name dot last name, lowercase and
 // without accents: « Jean-François Dupont » gives jean-francois.dupont. (SuiteCRM signs in
@@ -133,12 +134,15 @@ if ($hash !== '') {
     $db = DBManagerFactory::getInstance();
     $now = TimeDate::getInstance()->nowDb();
     $db->query(sprintf(
-        "UPDATE users SET user_hash = %s, system_generated_password = '0', pwd_last_changed = %s WHERE id = %s",
+        "UPDATE users SET user_hash = %s, system_generated_password = %s, pwd_last_changed = %s WHERE id = %s",
         $db->quoted($hash),
+        $db->quoted($once ? '1' : '0'),
         $db->quoted($now),
         $db->quoted((string) $user->id),
     ));
-    $kind = 'mot de passe choisi par son titulaire (empreinte)';
+    $kind = $once
+        ? 'mot de passe à usage unique (empreinte), à changer à la première connexion'
+        : 'mot de passe choisi par son titulaire (empreinte)';
 } else {
     $user->setNewPassword($password, $once ? '1' : '0');
     $kind = $once ? 'mot de passe à usage unique, à changer à la première connexion' : 'mot de passe choisi';

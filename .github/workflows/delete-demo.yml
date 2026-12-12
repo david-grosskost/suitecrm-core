@@ -16,12 +16,24 @@ on:
         description: "Pour confirmer, le nom de la démo (ex. demo-cyclo-simon)"
         type: string
         required: true
+      server_host:
+        description: "Serveur de la démo (suite-manager), vide : celui de l'environnement demo"
+        type: string
+        default: ""
+      server_host_key:
+        description: "Sa clé publique SSH (suite-manager), avec server_host"
+        type: string
+        default: ""
 
 jobs:
   delete:
-    permissions: {}
-    uses: david-grosskost/suitecrm-devkit/.github/workflows/demo-delete.yml@v0.32.0
+    # To read the repository: demo-delete.yml installs the devkit (dns.sh).
+    permissions:
+      contents: read
+    uses: david-grosskost/suitecrm-devkit/.github/workflows/demo-delete.yml@v0.37.0
     with:
       demo: ${{ inputs.client }}
       confirm: ${{ inputs.confirm }}
+      server_host: ${{ inputs.server_host }}
+      server_host_key: ${{ inputs.server_host_key }}
     secrets: inherit
