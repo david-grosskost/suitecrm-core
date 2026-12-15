@@ -24,6 +24,9 @@ parameters:
             path: scripts/mail.php
         -
             identifier: requireOnce.fileNotFound
+            path: scripts/smtp.php
+        -
+            identifier: requireOnce.fileNotFound
             path: database/seeders/seed.php
         -
             identifier: requireOnce.fileNotFound

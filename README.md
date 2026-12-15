@@ -50,10 +50,17 @@ tourne jamais sur une base non neutralisée.
 | --- | --- | --- |
 | local | https://mail-suitecrm-core.dev.localhost | libre |
 | demo | `https://mail-<APP_HOST>` | `demo` / `MAILPIT_PASSWORD` de `.env.local` |
-| prod | pas de Mailpit | serveur SMTP réel, réglé par l'administrateur |
+| prod | pas de Mailpit | serveur d'envoi du client (voir ci-dessous) |
 
 Chaque instance a son Mailpit et son mot de passe : une démo n'ouvre jamais la
 boîte d'une autre.
+
+En prod, les e-mails partent par le serveur d'envoi du client, réglé dans l'environnement
+GitHub `production` de son dépôt (variables `SMTP_*`, secret `SMTP_PASSWORD`, voir la
+documentation des workflows du devkit). À l'installation puis à chaque démarrage,
+`scripts/smtp.php` l'applique au compte d'envoi « système » et à l'expéditeur des
+notifications ; les comptes des utilisateurs et les boîtes de réception ne sont pas
+touchés. Sans `SMTP_HOST`, l'administrateur règle l'envoi dans SuiteCRM.
 
 ## Mémoire
 
