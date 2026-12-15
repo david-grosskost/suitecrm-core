@@ -71,6 +71,10 @@ runuser -u www-data -- php /usr/local/share/suitecrm/packages.php sync
 # the cron container, which sends and fetches emails, starts after this.
 if [ -n "${MAIL_SMTP_HOST:-}" ] && [ -f "$APP/public/legacy/config.php" ]; then
   runuser -u www-data -- php /usr/local/share/suitecrm/mail.php
+# Production: the client's mail server, when the deployment gives one (SMTP_*),
+# set again at each start like the above.
+elif [ -n "${SMTP_HOST:-}" ] && [ -f "$APP/public/legacy/config.php" ]; then
+  runuser -u www-data -- php /usr/local/share/suitecrm/smtp.php
 fi
 
 touch "$READY"

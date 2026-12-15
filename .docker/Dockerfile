@@ -114,6 +114,8 @@ COPY config/config_override.php /usr/local/share/suitecrm/config_override.php
 COPY scripts/post-install.php /usr/local/share/suitecrm/post-install.php
 # SMTP server of the environment (Mailpit in local and demo), see the script.
 COPY scripts/mail.php /usr/local/share/suitecrm/mail.php
+# Mail server of a production (SMTP_*, from the deployment), see the script.
+COPY scripts/smtp.php /usr/local/share/suitecrm/smtp.php
 # Database scripts: French demo data, loaded on demand (make db@seed), never
 # by the image itself.
 COPY database/ /usr/local/share/suitecrm/database/

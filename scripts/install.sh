@@ -47,4 +47,7 @@ php /usr/local/share/suitecrm/post-install.php
 # Local and demo: every email goes to Mailpit (MAIL_SMTP_HOST, see compose.*.yaml).
 if [ -n "${MAIL_SMTP_HOST:-}" ]; then
   php /usr/local/share/suitecrm/mail.php
+# Production: the client's mail server, when the deployment gives one (SMTP_*).
+elif [ -n "${SMTP_HOST:-}" ]; then
+  php /usr/local/share/suitecrm/smtp.php
 fi
