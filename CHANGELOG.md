@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.33.0](https://github.com/david-grosskost/suitecrm-core/compare/v0.32.0...v0.33.0) (2026-12-15)
+
+
+### Features
+
+* apply a production's mail server to SuiteCRM at each start ([#124](https://github.com/david-grosskost/suitecrm-core/issues/124)) ([0f1e386](https://github.com/david-grosskost/suitecrm-core/commit/0f1e386170f276fbaf87d1474666a47e898466cb))
+
 ## [0.32.0](https://github.com/david-grosskost/suitecrm-core/compare/v0.31.2...v0.32.0) (2026-12-12)
 
 
