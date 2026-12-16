@@ -9,6 +9,9 @@
 # suite-manager, only its hash; by hand, read on the server:
 # sudo -u deploy bash /srv/suitecrm/demo-<name>/server.sh prospect), the logo,
 # and the demo data if asked. Safe to run again with the same client.
+# A new password for the prospect, without deploying again: « Reconfigurer
+# une démo » (configure-demo.yml), with the same inputs as the « configure »
+# job below.
 # The inbox (https://mail-<address>, login demo): from the suite-manager,
 # only the bcrypt hash of its password (mailpit_password_hash); by hand,
 # MAILPIT_PASSWORD of the demo's .env.local.

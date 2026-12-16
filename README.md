@@ -188,6 +188,11 @@ avec la dernière version publiée (ou le tag choisi dans « Use workflow from �
   sudo -u deploy bash /srv/suitecrm/demo-cyclo-simon/server.sh prospect
   ```
 
+- **Nouveau mot de passe pour le prospect** (ou autres extensions, autre logo) :
+  **Actions › Reconfigurer une démo**, avec les mêmes valeurs qu'à la création. Rien n'est
+  redéployé : les extensions déjà là restent, les administrateurs sont mis à jour, le
+  prospect reçoit un nouveau mot de passe à usage unique (lu sur le serveur comme ci-dessus,
+  ou choisi par le suite-manager, qui n'envoie que son empreinte), le logo est remplacé.
 - **Supprimer** : **Actions › Supprimer une démo**, avec le nom du client et, pour confirmer,
   celui de la démo (`demo-cyclo-simon`). Données comprises ; jamais `demo-core`.
 
