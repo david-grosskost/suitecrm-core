@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.34.1](https://github.com/david-grosskost/suitecrm-core/compare/v0.34.0...v0.34.1) (2026-12-16)
+
+
+### Bug Fixes
+
+* **deps:** update suitecrm-devkit to 0.39 ([#128](https://github.com/david-grosskost/suitecrm-core/issues/128)) ([5c14b99](https://github.com/david-grosskost/suitecrm-core/commit/5c14b991c2fb8a3981b95c40cc3706fca04eecb5))
+
 ## [0.34.0](https://github.com/david-grosskost/suitecrm-core/compare/v0.33.0...v0.34.0) (2026-12-16)
 
 
