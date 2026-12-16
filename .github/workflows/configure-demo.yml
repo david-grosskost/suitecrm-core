@@ -1,0 +1,69 @@
+# Configures an existing demo again, without deploying it: launched by the
+# suite-manager through the GitHub API (« Nouveau mot de passe pour le
+# prospect »), or by hand: Actions → Reconfigurer une démo → Run workflow.
+#
+# The same inputs as the « configure » job of « Créer une démo », with the
+# demo's values: the extensions already there are kept, the administrators
+# updated, the prospect gets a new single-use password (from the
+# suite-manager, only its hash; by hand, read on the server:
+# sudo -u deploy bash /srv/suitecrm/demo-<name>/server.sh prospect), the logo
+# replaced. Nothing else changes: no deployment, no demo data.
+# The server: the same server_host and server_host_key as at the creation.
+# Keep the version in step with suitecrm-devkit in composer.json.
+name: Reconfigurer une démo
+
+on:
+  workflow_dispatch:
+    inputs:
+      client:
+        description: "Nom du client, comme à la création (ex. Cyclo Simon)"
+        type: string
+        required: true
+      extensions:
+        description: "Extensions séparées par des espaces (ex. custom-theme pwa), vide : aucune de plus"
+        type: string
+        default: ""
+      prospect_first_name:
+        description: Prénom du prospect
+        type: string
+        default: ""
+      prospect_last_name:
+        description: Nom du prospect
+        type: string
+        required: true
+      prospect_email:
+        description: E-mail du prospect
+        type: string
+        required: true
+      logo_url:
+        description: "Adresse https du logo du client (PNG, JPEG ou GIF, 2 Mo au plus), vide : aucun"
+        type: string
+        default: ""
+      prospect_password_hash:
+        description: "Empreinte du nouveau mot de passe à usage unique du prospect (suite-manager), vide : généré sur le serveur"
+        type: string
+        default: ""
+      server_host:
+        description: "Serveur de la démo (suite-manager), vide : celui de l'environnement demo"
+        type: string
+        default: ""
+      server_host_key:
+        description: "Sa clé publique SSH (suite-manager), avec server_host"
+        type: string
+        default: ""
+
+jobs:
+  configure:
+    permissions: {}
+    uses: david-grosskost/suitecrm-devkit/.github/workflows/demo-configure.yml@v0.39.0
+    with:
+      demo: ${{ inputs.client }}
+      extensions: ${{ inputs.extensions }}
+      prospect_first_name: ${{ inputs.prospect_first_name }}
+      prospect_last_name: ${{ inputs.prospect_last_name }}
+      prospect_email: ${{ inputs.prospect_email }}
+      logo_url: ${{ inputs.logo_url }}
+      prospect_password_hash: ${{ inputs.prospect_password_hash }}
+      server_host: ${{ inputs.server_host }}
+      server_host_key: ${{ inputs.server_host_key }}
+    secrets: inherit
