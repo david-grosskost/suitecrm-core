@@ -49,7 +49,7 @@ tourne jamais sur une base non neutralisée.
 | Environnement | Boîte de réception | Accès |
 | --- | --- | --- |
 | local | https://mail-suitecrm-core.dev.localhost | libre |
-| demo | `https://mail-<APP_HOST>` | `demo` / `MAILPIT_PASSWORD` de `.env.local` |
+| demo | `https://mail-<APP_HOST>` | `demo` / choisi dans le suite-manager (seule son empreinte arrive : entrée `mailpit_password_hash` de « Créer une démo »), sinon `MAILPIT_PASSWORD` de `.env.local` |
 | prod | pas de Mailpit | serveur d'envoi du client (voir ci-dessous) |
 
 Chaque instance a son Mailpit et son mot de passe : une démo n'ouvre jamais la

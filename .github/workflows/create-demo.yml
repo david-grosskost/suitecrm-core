@@ -9,6 +9,9 @@
 # suite-manager, only its hash; by hand, read on the server:
 # sudo -u deploy bash /srv/suitecrm/demo-<name>/server.sh prospect), the logo,
 # and the demo data if asked. Safe to run again with the same client.
+# The inbox (https://mail-<address>, login demo): from the suite-manager,
+# only the bcrypt hash of its password (mailpit_password_hash); by hand,
+# MAILPIT_PASSWORD of the demo's .env.local.
 # The server: the demo environment's, or the one chosen in the suite-manager
 # (server_host, server_host_key: the same again to delete the demo; secrets
 # OVH_* point the demo's address to it).
@@ -54,6 +57,10 @@ on:
         description: "Empreinte du mot de passe à usage unique du prospect (suite-manager), vide : généré sur le serveur"
         type: string
         default: ""
+      mailpit_password_hash:
+        description: "Empreinte bcrypt du mot de passe de la boîte des e-mails (suite-manager), vide : généré sur le serveur"
+        type: string
+        default: ""
       server_host:
         description: "Serveur de la démo (suite-manager), vide : celui de l'environnement demo"
         type: string
@@ -67,7 +74,7 @@ jobs:
   deploy:
     permissions:
       contents: read
-    uses: david-grosskost/suitecrm-devkit/.github/workflows/deploy.yml@v0.37.0
+    uses: david-grosskost/suitecrm-devkit/.github/workflows/deploy.yml@v0.38.0
     with:
       environment: demo
       # A tag chosen in « Use workflow from », else the latest release.
@@ -75,12 +82,13 @@ jobs:
       demo: ${{ inputs.client }}
       server_host: ${{ inputs.server_host }}
       server_host_key: ${{ inputs.server_host_key }}
+      mailpit_password_hash: ${{ inputs.mailpit_password_hash }}
     secrets: inherit
 
   configure:
     needs: deploy
     permissions: {}
-    uses: david-grosskost/suitecrm-devkit/.github/workflows/demo-configure.yml@v0.37.0
+    uses: david-grosskost/suitecrm-devkit/.github/workflows/demo-configure.yml@v0.38.0
     with:
       demo: ${{ inputs.client }}
       extensions: ${{ inputs.extensions }}
@@ -98,7 +106,7 @@ jobs:
     # A string when launched through the API (the demo builder).
     if: inputs.demo_data == true || inputs.demo_data == 'true'
     permissions: {}
-    uses: david-grosskost/suitecrm-devkit/.github/workflows/seed.yml@v0.37.0
+    uses: david-grosskost/suitecrm-devkit/.github/workflows/seed.yml@v0.38.0
     with:
       environment: demo
       demo: ${{ inputs.client }}
