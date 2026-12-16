@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.34.0](https://github.com/david-grosskost/suitecrm-core/compare/v0.33.0...v0.34.0) (2026-12-16)
+
+
+### Features
+
+* devkit 0.38, weekly image scan and demo inbox password ([#126](https://github.com/david-grosskost/suitecrm-core/issues/126)) ([8011e62](https://github.com/david-grosskost/suitecrm-core/commit/8011e625c5c0a03d3bfb60df9c5a31f5ddb4f4c0))
+
 ## [0.33.0](https://github.com/david-grosskost/suitecrm-core/compare/v0.32.0...v0.33.0) (2026-12-15)
 
 
