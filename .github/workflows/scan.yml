@@ -19,6 +19,6 @@ on:
 jobs:
   scan:
     permissions: { contents: read, packages: read }
-    uses: david-grosskost/suitecrm-devkit/.github/workflows/scan.yml@v0.40.0
+    uses: david-grosskost/suitecrm-devkit/.github/workflows/scan.yml@v0.41.0
     with:
       version: ${{ inputs.version || '' }}

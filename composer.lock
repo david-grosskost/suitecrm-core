@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "d88e7c4ccc57f9fdb9a0e6572a3eaebb",
+    "content-hash": "69ff4df9cab2e624b407d43ce40fd5ef",
     "packages": [
         {
             "name": "composer/semver",
@@ -780,16 +780,16 @@
         },
         {
             "name": "david-grosskost/suitecrm-devkit",
-            "version": "v0.40.0",
+            "version": "v0.41.0",
             "source": {
                 "type": "git",
                 "url": "https://github.com/david-grosskost/suitecrm-devkit",
-                "reference": "051e3a5fa5474b551cb8b005cb3e491d6b25d2d5"
+                "reference": "f87b543e5964d1ea7f6b24a347881ee76d8062f6"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/david-grosskost/suitecrm-devkit/zipball/051e3a5fa5474b551cb8b005cb3e491d6b25d2d5",
-                "reference": "051e3a5fa5474b551cb8b005cb3e491d6b25d2d5",
+                "url": "https://api.github.com/repos/david-grosskost/suitecrm-devkit/zipball/f87b543e5964d1ea7f6b24a347881ee76d8062f6",
+                "reference": "f87b543e5964d1ea7f6b24a347881ee76d8062f6",
                 "shasum": ""
             },
             "require": {
@@ -803,7 +803,7 @@
                 "proprietary"
             ],
             "description": "Shared tooling of the SuiteCRM projects: make commands, Git hooks, quality configs, CI workflows.",
-            "time": "2026-12-17T08:57:57+00:00"
+            "time": "2026-12-17T11:08:29+00:00"
         },
         {
             "name": "ergebnis/agent-detector",
