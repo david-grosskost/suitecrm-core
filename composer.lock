@@ -85,23 +85,23 @@
         },
         {
             "name": "david-grosskost/suitecrm-ext-custom-theme",
-            "version": "v0.3.3",
+            "version": "v0.3.4",
             "source": {
                 "type": "git",
                 "url": "https://github.com/david-grosskost/suitecrm-ext-custom-theme",
-                "reference": "36a7e55c5a59800acc394d436565662084de9edc"
+                "reference": "0cccdafb69ca4bfa9481a5e082c248535c66864c"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/david-grosskost/suitecrm-ext-custom-theme/zipball/36a7e55c5a59800acc394d436565662084de9edc",
-                "reference": "36a7e55c5a59800acc394d436565662084de9edc",
+                "url": "https://api.github.com/repos/david-grosskost/suitecrm-ext-custom-theme/zipball/0cccdafb69ca4bfa9481a5e082c248535c66864c",
+                "reference": "0cccdafb69ca4bfa9481a5e082c248535c66864c",
                 "shasum": ""
             },
             "require": {
                 "php": ">=8.4"
             },
             "require-dev": {
-                "david-grosskost/suitecrm-devkit": "^0.30"
+                "david-grosskost/suitecrm-devkit": "^0.39"
             },
             "type": "suitecrm-extension",
             "autoload-dev": {
@@ -114,27 +114,27 @@
                 "proprietary"
             ],
             "description": "Rail vertical et couleurs de l'entreprise pour SuiteCRM 8.",
-            "time": "2026-12-07T21:04:34+00:00"
+            "time": "2026-12-16T12:11:53+00:00"
         },
         {
             "name": "david-grosskost/suitecrm-ext-french-company-fields",
-            "version": "v0.2.3",
+            "version": "v0.2.4",
             "source": {
                 "type": "git",
                 "url": "https://github.com/david-grosskost/suitecrm-ext-french-company-fields",
-                "reference": "d225cedf9d3db09c9e654a5677128348e8b3980d"
+                "reference": "6ab8362cf851ed76807727fcc0fa6e86087fdfc3"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/david-grosskost/suitecrm-ext-french-company-fields/zipball/d225cedf9d3db09c9e654a5677128348e8b3980d",
-                "reference": "d225cedf9d3db09c9e654a5677128348e8b3980d",
+                "url": "https://api.github.com/repos/david-grosskost/suitecrm-ext-french-company-fields/zipball/6ab8362cf851ed76807727fcc0fa6e86087fdfc3",
+                "reference": "6ab8362cf851ed76807727fcc0fa6e86087fdfc3",
                 "shasum": ""
             },
             "require": {
                 "php": ">=8.4"
             },
             "require-dev": {
-                "david-grosskost/suitecrm-devkit": "^0.26"
+                "david-grosskost/suitecrm-devkit": "^0.39"
             },
             "type": "suitecrm-extension",
             "autoload-dev": {
@@ -148,35 +148,33 @@
                 "proprietary"
             ],
             "description": "Champs des entreprises françaises sur les comptes SuiteCRM : SIRET, code NAF, forme juridique.",
-            "time": "2026-11-25T19:07:10+00:00"
+            "time": "2026-12-16T12:11:57+00:00"
         },
         {
             "name": "david-grosskost/suitecrm-ext-french-company-validation",
-            "version": "v0.1.1",
+            "version": "v0.1.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/david-grosskost/suitecrm-ext-french-company-validation",
-                "reference": "a882cb4b96f14061425dd87a5a9e4a2ad6f513c9"
+                "reference": "fd2d64cf979904195a11b8e0266c80974463922e"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/david-grosskost/suitecrm-ext-french-company-validation/zipball/a882cb4b96f14061425dd87a5a9e4a2ad6f513c9",
-                "reference": "a882cb4b96f14061425dd87a5a9e4a2ad6f513c9",
+                "url": "https://api.github.com/repos/david-grosskost/suitecrm-ext-french-company-validation/zipball/fd2d64cf979904195a11b8e0266c80974463922e",
+                "reference": "fd2d64cf979904195a11b8e0266c80974463922e",
                 "shasum": ""
             },
             "require": {
                 "php": ">=8.4"
             },
             "require-dev": {
-                "david-grosskost/suitecrm-devkit": "^0.25"
+                "david-grosskost/suitecrm-devkit": "^0.39"
             },
             "type": "suitecrm-extension",
             "autoload-dev": {
-                "classmap": [
-                    "legacy/include/"
-                ],
                 "psr-4": {
                     "App\\Extension\\FrenchCompanyValidation\\backend\\": "backend/",
+                    "SuiteCrmExt\\FrenchCompanyValidation\\": "legacy/include/french-company-validation/",
                     "SuiteCrmExt\\FrenchCompanyValidation\\Tests\\": "tests/"
                 }
             },
@@ -184,27 +182,27 @@
                 "proprietary"
             ],
             "description": "Contrôles des entreprises françaises sur les comptes SuiteCRM : SIRET et code NAF (extension de french-company-fields).",
-            "time": "2026-11-13T21:40:38+00:00"
+            "time": "2026-12-16T12:12:00+00:00"
         },
         {
             "name": "david-grosskost/suitecrm-ext-french-currency-format",
-            "version": "v0.1.0",
+            "version": "v0.1.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/david-grosskost/suitecrm-ext-french-currency-format",
-                "reference": "8076955c8f92f6c83af1572e0a90e7298be40576"
+                "reference": "1c161c5bf3afc4f1938e510e58f7172388c383aa"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/david-grosskost/suitecrm-ext-french-currency-format/zipball/8076955c8f92f6c83af1572e0a90e7298be40576",
-                "reference": "8076955c8f92f6c83af1572e0a90e7298be40576",
+                "url": "https://api.github.com/repos/david-grosskost/suitecrm-ext-french-currency-format/zipball/1c161c5bf3afc4f1938e510e58f7172388c383aa",
+                "reference": "1c161c5bf3afc4f1938e510e58f7172388c383aa",
                 "shasum": ""
             },
             "require": {
                 "php": ">=8.4"
             },
             "require-dev": {
-                "david-grosskost/suitecrm-devkit": "^0.24"
+                "david-grosskost/suitecrm-devkit": "^0.39"
             },
             "type": "suitecrm-extension",
             "autoload-dev": {
@@ -217,27 +215,27 @@
                 "proprietary"
             ],
             "description": "Format monétaire français dans SuiteCRM 8 : symbole après le montant.",
-            "time": "2026-11-12T21:35:07+00:00"
+            "time": "2026-12-16T12:12:04+00:00"
         },
         {
             "name": "david-grosskost/suitecrm-ext-french-locale",
-            "version": "v0.1.2",
+            "version": "v0.1.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/david-grosskost/suitecrm-ext-french-locale",
-                "reference": "e749dd3b83646c2cb49c3eca7b2838bc5bbfb97f"
+                "reference": "f096ef56f5601bfd644ffdf18c3c61d929fe102f"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/david-grosskost/suitecrm-ext-french-locale/zipball/e749dd3b83646c2cb49c3eca7b2838bc5bbfb97f",
-                "reference": "e749dd3b83646c2cb49c3eca7b2838bc5bbfb97f",
+                "url": "https://api.github.com/repos/david-grosskost/suitecrm-ext-french-locale/zipball/f096ef56f5601bfd644ffdf18c3c61d929fe102f",
+                "reference": "f096ef56f5601bfd644ffdf18c3c61d929fe102f",
                 "shasum": ""
             },
             "require": {
                 "php": ">=8.4"
             },
             "require-dev": {
-                "david-grosskost/suitecrm-devkit": "^0.29"
+                "david-grosskost/suitecrm-devkit": "^0.39"
             },
             "type": "suitecrm-extension",
             "autoload-dev": {
@@ -250,27 +248,27 @@
                 "proprietary"
             ],
             "description": "Compléments du pack de langue français et réglages français par défaut pour SuiteCRM 8.",
-            "time": "2026-12-08T08:36:21+00:00"
+            "time": "2026-12-16T12:12:08+00:00"
         },
         {
             "name": "david-grosskost/suitecrm-ext-login-background",
-            "version": "v0.2.0",
+            "version": "v0.2.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/david-grosskost/suitecrm-ext-login-background",
-                "reference": "a347a0311abc4341d400fb81c4de70ae0875c807"
+                "reference": "424f60f9af0272d6378f4b65f9e6a24bfebbbaa8"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/david-grosskost/suitecrm-ext-login-background/zipball/a347a0311abc4341d400fb81c4de70ae0875c807",
-                "reference": "a347a0311abc4341d400fb81c4de70ae0875c807",
+                "url": "https://api.github.com/repos/david-grosskost/suitecrm-ext-login-background/zipball/424f60f9af0272d6378f4b65f9e6a24bfebbbaa8",
+                "reference": "424f60f9af0272d6378f4b65f9e6a24bfebbbaa8",
                 "shasum": ""
             },
             "require": {
                 "php": ">=8.4"
             },
             "require-dev": {
-                "david-grosskost/suitecrm-devkit": "^0.25"
+                "david-grosskost/suitecrm-devkit": "^0.39"
             },
             "type": "suitecrm-extension",
             "autoload-dev": {
@@ -283,27 +281,27 @@
                 "proprietary"
             ],
             "description": "Image de fond de la page de connexion de SuiteCRM 8, choisie dans l'administration.",
-            "time": "2026-11-14T09:32:44+00:00"
+            "time": "2026-12-16T12:12:12+00:00"
         },
         {
             "name": "david-grosskost/suitecrm-ext-opportunity-reminders",
-            "version": "v0.1.2",
+            "version": "v0.1.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/david-grosskost/suitecrm-ext-opportunity-reminders",
-                "reference": "30f4997df7b8a91add690bf3557bbc36c1343ec7"
+                "reference": "c452830c08ad3bbf9d292fc0d9fee7de96504731"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/david-grosskost/suitecrm-ext-opportunity-reminders/zipball/30f4997df7b8a91add690bf3557bbc36c1343ec7",
-                "reference": "30f4997df7b8a91add690bf3557bbc36c1343ec7",
+                "url": "https://api.github.com/repos/david-grosskost/suitecrm-ext-opportunity-reminders/zipball/c452830c08ad3bbf9d292fc0d9fee7de96504731",
+                "reference": "c452830c08ad3bbf9d292fc0d9fee7de96504731",
                 "shasum": ""
             },
             "require": {
                 "php": ">=8.4"
             },
             "require-dev": {
-                "david-grosskost/suitecrm-devkit": "^0.25"
+                "david-grosskost/suitecrm-devkit": "^0.39"
             },
             "type": "suitecrm-extension",
             "autoload-dev": {
@@ -317,27 +315,27 @@
                 "proprietary"
             ],
             "description": "Relances des opportunités SuiteCRM : une tâche pour le commercial quand une opportunité ouverte n'a pas bougé depuis un nombre de jours réglable.",
-            "time": "2026-11-14T08:24:35+00:00"
+            "time": "2026-12-16T12:12:15+00:00"
         },
         {
             "name": "david-grosskost/suitecrm-ext-pwa",
-            "version": "v0.1.0",
+            "version": "v0.1.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/david-grosskost/suitecrm-ext-pwa",
-                "reference": "894c907622db97b3a760711c5860ceaaaa0ccc82"
+                "reference": "b3ffe30c4d9af002478f1cc4a9e5632ce599db34"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/david-grosskost/suitecrm-ext-pwa/zipball/894c907622db97b3a760711c5860ceaaaa0ccc82",
-                "reference": "894c907622db97b3a760711c5860ceaaaa0ccc82",
+                "url": "https://api.github.com/repos/david-grosskost/suitecrm-ext-pwa/zipball/b3ffe30c4d9af002478f1cc4a9e5632ce599db34",
+                "reference": "b3ffe30c4d9af002478f1cc4a9e5632ce599db34",
                 "shasum": ""
             },
             "require": {
                 "php": ">=8.4"
             },
             "require-dev": {
-                "david-grosskost/suitecrm-devkit": "^0.26"
+                "david-grosskost/suitecrm-devkit": "^0.39"
             },
             "type": "suitecrm-extension",
             "autoload-dev": {
@@ -350,34 +348,32 @@
                 "proprietary"
             ],
             "description": "Le CRM s'installe comme une application (PWA) sur téléphone et sur ordinateur, avec son nom et son icône.",
-            "time": "2026-11-14T21:35:46+00:00"
+            "time": "2026-12-16T12:12:19+00:00"
         },
         {
             "name": "david-grosskost/suitecrm-ext-upstream-fixes",
-            "version": "v0.2.1",
+            "version": "v0.2.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/david-grosskost/suitecrm-ext-upstream-fixes",
-                "reference": "5563bacf0e1bd7a2d4a0c88e49d114c62ccb9fca"
+                "reference": "328e3cb784c4327dd1f16de3ab56477f516f5ae1"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/david-grosskost/suitecrm-ext-upstream-fixes/zipball/5563bacf0e1bd7a2d4a0c88e49d114c62ccb9fca",
-                "reference": "5563bacf0e1bd7a2d4a0c88e49d114c62ccb9fca",
+                "url": "https://api.github.com/repos/david-grosskost/suitecrm-ext-upstream-fixes/zipball/328e3cb784c4327dd1f16de3ab56477f516f5ae1",
+                "reference": "328e3cb784c4327dd1f16de3ab56477f516f5ae1",
                 "shasum": ""
             },
             "require": {
                 "php": ">=8.4"
             },
             "require-dev": {
-                "david-grosskost/suitecrm-devkit": "^0.26"
+                "david-grosskost/suitecrm-devkit": "^0.39"
             },
             "type": "suitecrm-extension",
             "autoload-dev": {
-                "classmap": [
-                    "legacy/include/"
-                ],
                 "psr-4": {
+                    "SuiteCrmExt\\UpstreamFixes\\": "legacy/include/upstream-fixes/",
                     "SuiteCrmExt\\UpstreamFixes\\Tests\\": "tests/"
                 }
             },
@@ -385,7 +381,7 @@
                 "proprietary"
             ],
             "description": "Correctifs de bugs de SuiteCRM, en attendant leur correction dans SuiteCRM.",
-            "time": "2026-11-16T20:28:10+00:00"
+            "time": "2026-12-16T12:12:23+00:00"
         },
         {
             "name": "fakerphp/faker",
@@ -5102,5 +5098,5 @@
     "platform-overrides": {
         "php": "8.4.27"
     },
-    "plugin-api-version": "2.11.0"
+    "plugin-api-version": "2.9.0"
 }
