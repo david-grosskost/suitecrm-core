@@ -1,0 +1,46 @@
+# Authorizes, or revokes, the deploy key of a client's repository on the
+# servers: Actions → Autoriser une clé → Run workflow, from main. The core's
+# key (DEPLOY_SSH_KEY) is on every server, so the change is made from here.
+# The suite-manager launches it through the GitHub API.
+# Waits for the approval of the reviewer of the environment servers (David):
+# deploy is in the docker group, so a key there is as much as root.
+# Settings: environment servers (required reviewer, branch main only),
+# variable DEPLOY_USER, secret DEPLOY_SSH_KEY.
+# Keep the version in step with suitecrm-devkit in composer.json.
+name: Autoriser une clé
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "authorize (ajouter ou remplacer la clé) ou revoke (la retirer)"
+        type: choice
+        options: [authorize, revoke]
+        default: authorize
+      repository:
+        description: "Dépôt du client (ex. suitecrm-client-cyclo-simon)"
+        type: string
+        required: true
+      public_key:
+        description: "Sa clé de déploiement, « ssh-ed25519 AAAA… » sans commentaire (authorize)"
+        type: string
+        default: ""
+      servers:
+        description: "Une ligne known_hosts par serveur : « <hôte> ssh-ed25519 AAAA… »"
+        type: string
+        required: true
+
+jobs:
+  key:
+    # From main only: the workflow of a modified branch never runs.
+    if: github.ref == 'refs/heads/main'
+    # To read the repository: authorize-key.yml installs the devkit.
+    permissions:
+      contents: read
+    uses: david-grosskost/suitecrm-devkit/.github/workflows/authorize-key.yml@v0.41.0
+    with:
+      mode: ${{ inputs.mode }}
+      repository: ${{ inputs.repository }}
+      public_key: ${{ inputs.public_key }}
+      servers: ${{ inputs.servers }}
+    secrets: inherit

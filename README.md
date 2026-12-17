@@ -199,6 +199,13 @@ avec la dernière version publiée (ou le tag choisi dans « Use workflow from �
 Le détail est dans la documentation du devkit
 ([workflows](https://github.com/david-grosskost/suitecrm-devkit/blob/main/docs/workflows.md#démos-pour-un-client)).
 
+## Clés des dépôts clients
+
+**Actions › Autoriser une clé** (depuis `main`, lancé par le Suite Manager) autorise ou
+retire la clé de déploiement d'un dépôt `suitecrm-client-<client>` sur les serveurs donnés,
+avec la clé du core ; il attend l'approbation de David (environnement `servers`). Détail et
+risques : [workflows du devkit](https://github.com/david-grosskost/suitecrm-devkit/blob/main/docs/workflows.md#clés-de-déploiement-des-clients).
+
 ## Image de base des projets clients
 
 La prod d'un client a son propre dépôt (`suitecrm-client-<client>`, créé depuis
