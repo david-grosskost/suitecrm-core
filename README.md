@@ -193,6 +193,9 @@ avec la dernière version publiée (ou le tag choisi dans « Use workflow from �
   redéployé : les extensions déjà là restent, les administrateurs sont mis à jour, le
   prospect reçoit un nouveau mot de passe à usage unique (lu sur le serveur comme ci-dessus,
   ou choisi par le suite-manager, qui n'envoie que son empreinte), le logo est remplacé.
+- **Ajouter des extensions**, sans rien changer d'autre : **Actions › Ajouter des
+  extensions à une démo** (ou « Ajouter des extensions » du suite-manager). Seulement celles
+  de l'image de la démo ; ni mot de passe, ni logo, ni données ne changent.
 - **Supprimer** : **Actions › Supprimer une démo**, avec le nom du client et, pour confirmer,
   celui de la démo (`demo-cyclo-simon`). Données comprises ; jamais `demo-core`.
 
