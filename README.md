@@ -196,6 +196,10 @@ avec la dernière version publiée (ou le tag choisi dans « Use workflow from �
 - **Ajouter des extensions**, sans rien changer d'autre : **Actions › Ajouter des
   extensions à une démo** (ou « Ajouter des extensions » du suite-manager). Seulement celles
   de l'image de la démo ; ni mot de passe, ni logo, ni données ne changent.
+- **Une démo en local**, avec ce que le prospect a saisi, pour reproduire un problème :
+  `make app@install DATA=demo DEMO=atelier-martin` (« Installer en local » du suite-manager
+  donne la commande complète, serveur compris). Workflow « Copie d'une démo pour le
+  support », copie chiffrée pour ce PC, gardée un jour ; `make app@uninstall` ensuite.
 - **Supprimer** : **Actions › Supprimer une démo**, avec le nom du client et, pour confirmer,
   celui de la démo (`demo-cyclo-simon`). Données comprises ; jamais `demo-core`.
 

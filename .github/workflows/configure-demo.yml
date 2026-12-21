@@ -55,7 +55,7 @@ on:
 jobs:
   configure:
     permissions: {}
-    uses: david-grosskost/suitecrm-devkit/.github/workflows/demo-configure.yml@v0.42.1
+    uses: david-grosskost/suitecrm-devkit/.github/workflows/demo-configure.yml@v0.43.0
     with:
       demo: ${{ inputs.client }}
       extensions: ${{ inputs.extensions }}

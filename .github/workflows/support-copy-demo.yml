@@ -1,0 +1,44 @@
+# A copy of a demo for the support, chosen by its name: run by
+# make app@install DATA=demo DEMO=<demo> on the computer of the person who asks
+# (« Installer en local » of the suite-manager gives the whole command), never
+# by hand: the input recipient is that computer's public age key.
+#
+# The demo is only read: captured on its server, encrypted for that computer
+# alone, kept one day as an artifact of this run, then installed there. In the
+# environment demo, without reviewer: a demo holds what a prospect typed, never
+# a client's production. Each copy stays in the history of Actions.
+# The server: the same server_host and server_host_key as at the creation.
+# Keep the version in step with suitecrm-devkit in composer.json.
+name: Copie d'une démo pour le support
+
+on:
+  workflow_dispatch:
+    inputs:
+      demo:
+        description: "Nom de la démo, comme dans son adresse (ex. atelier-martin)"
+        type: string
+        required: true
+      recipient:
+        description: "Clé publique age de l'ordinateur (envoyée par make app@install DATA=demo)"
+        type: string
+        required: true
+      server_host:
+        description: "Serveur de la démo (suite-manager), vide : celui de l'environnement demo"
+        type: string
+        default: ""
+      server_host_key:
+        description: "Sa clé publique SSH (suite-manager), avec server_host"
+        type: string
+        default: ""
+
+jobs:
+  copy:
+    permissions:
+      contents: read
+    uses: david-grosskost/suitecrm-devkit/.github/workflows/support-copy-demo.yml@v0.43.0
+    with:
+      demo: ${{ inputs.demo }}
+      recipient: ${{ inputs.recipient }}
+      server_host: ${{ inputs.server_host }}
+      server_host_key: ${{ inputs.server_host_key }}
+    secrets: inherit
