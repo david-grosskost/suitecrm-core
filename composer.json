@@ -77,7 +77,7 @@
         }
     },
     "require-dev": {
-        "david-grosskost/suitecrm-devkit": "^0.42"
+        "david-grosskost/suitecrm-devkit": "^0.43"
     },
     "config": {
         "platform": {

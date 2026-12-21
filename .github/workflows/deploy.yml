@@ -19,7 +19,7 @@ jobs:
     if: github.ref_type == 'tag'
     permissions:
       contents: read
-    uses: david-grosskost/suitecrm-devkit/.github/workflows/deploy.yml@v0.42.1
+    uses: david-grosskost/suitecrm-devkit/.github/workflows/deploy.yml@v0.43.0
     with:
       environment: ${{ inputs.environment }}
       version: ${{ github.ref_name }}
