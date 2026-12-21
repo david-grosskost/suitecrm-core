@@ -1,0 +1,42 @@
+# Adds extensions to an existing demo, and nothing else: launched by the
+# suite-manager through the GitHub API (« Ajouter des extensions »), or by
+# hand: Actions → Ajouter des extensions à une démo → Run workflow.
+#
+# Only extensions of the demo's image (the core's version it runs): if one is
+# missing, nothing is installed. Those already there are passed. No
+# deployment, no administrator, no password of the prospect, no logo, no
+# demo data: the data the prospect entered stays.
+# The server: the same server_host and server_host_key as at the creation.
+# Keep the version in step with suitecrm-devkit in composer.json.
+name: Ajouter des extensions à une démo
+
+on:
+  workflow_dispatch:
+    inputs:
+      client:
+        description: "Nom du client, comme à la création (ex. Cyclo Simon)"
+        type: string
+        required: true
+      extensions:
+        description: "Extensions à ajouter, séparées par des espaces (ex. custom-theme pwa)"
+        type: string
+        required: true
+      server_host:
+        description: "Serveur de la démo (suite-manager), vide : celui de l'environnement demo"
+        type: string
+        default: ""
+      server_host_key:
+        description: "Sa clé publique SSH (suite-manager), avec server_host"
+        type: string
+        default: ""
+
+jobs:
+  extensions:
+    permissions: {}
+    uses: david-grosskost/suitecrm-devkit/.github/workflows/demo-extensions.yml@v0.42.1
+    with:
+      demo: ${{ inputs.client }}
+      extensions: ${{ inputs.extensions }}
+      server_host: ${{ inputs.server_host }}
+      server_host_key: ${{ inputs.server_host_key }}
+    secrets: inherit
