@@ -784,7 +784,7 @@
             "source": {
                 "type": "git",
                 "url": "https://github.com/david-grosskost/suitecrm-devkit",
-                "reference": "64959a00fe96ad0ea61de485f9c83085bcdcbe8f"
+                "reference": "5bd8fd49aa2ffe1b37eec738cfc381b8843855e2"
             },
             "require": {
                 "friendsofphp/php-cs-fixer": "^3.64",
