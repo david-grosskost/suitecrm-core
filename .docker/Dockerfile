@@ -47,7 +47,7 @@ ARG SUITECRM_VERSION
 # then fails on the checksum. Check the new zip (only include/, install/,
 # modules/ language files, plus manifest.php, not copied), then update it.
 ARG LANG_PACK_VERSION=8.10
-ARG LANG_PACK_SHA256=1b7e8496dd0e5f2de2e4c789ca3799ff15ba51a575f63545138ef60f7154a59a
+ARG LANG_PACK_SHA256=400f1a5cb934de3c1f0acec227ba61efd015ad776d3c3757c5459f4432426782
 
 # PHP extensions required by SuiteCRM 8 (curl, json, mbstring, xml, openssl are built in)
 COPY --from=php-extension-installer /usr/bin/install-php-extensions /usr/local/bin/
