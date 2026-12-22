@@ -11,12 +11,8 @@ on:
 
 jobs:
   checks:
-    uses: david-grosskost/suitecrm-devkit/.github/workflows/checks.yml@v0.43.0
+    uses: david-grosskost/suitecrm-devkit/.github/workflows/checks.yml@v0.46.0
 
-  # The regression test (an instance with every extension, through the main
-  # screens: make test@regression) is paused: each screen waits out a full
-  # minute, locally and on GitHub, which costs more than it catches for now.
-  # To be taken up again in chantier 8; it still runs by hand with
-  # make test@regression.
-  # regression:
-  #   uses: david-grosskost/suitecrm-devkit/.github/workflows/regression.yml@v0.43.0
+  # Every extension of the image installed together, through the main screens.
+  regression:
+    uses: david-grosskost/suitecrm-devkit/.github/workflows/regression.yml@v0.46.0
