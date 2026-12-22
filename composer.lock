@@ -780,17 +780,11 @@
         },
         {
             "name": "david-grosskost/suitecrm-devkit",
-            "version": "v0.43.0",
+            "version": "dev-feat/fast-regression",
             "source": {
                 "type": "git",
                 "url": "https://github.com/david-grosskost/suitecrm-devkit",
-                "reference": "f4d1dc753ca0b4d3b285f157f730f52dd7b1a2d0"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/david-grosskost/suitecrm-devkit/zipball/f4d1dc753ca0b4d3b285f157f730f52dd7b1a2d0",
-                "reference": "f4d1dc753ca0b4d3b285f157f730f52dd7b1a2d0",
-                "shasum": ""
+                "reference": "8a7b7a200391f26bed256002703489bbe8041de8"
             },
             "require": {
                 "friendsofphp/php-cs-fixer": "^3.64",
@@ -5090,7 +5084,9 @@
     ],
     "aliases": [],
     "minimum-stability": "stable",
-    "stability-flags": {},
+    "stability-flags": {
+        "david-grosskost/suitecrm-devkit": 20
+    },
     "prefer-stable": false,
     "prefer-lowest": false,
     "platform": {},

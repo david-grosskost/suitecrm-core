@@ -77,7 +77,7 @@
         }
     },
     "require-dev": {
-        "david-grosskost/suitecrm-devkit": "^0.43"
+        "david-grosskost/suitecrm-devkit": "dev-feat/fast-regression"
     },
     "config": {
         "platform": {
