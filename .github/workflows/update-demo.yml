@@ -1,0 +1,44 @@
+# Updates a demo to a newer version of the core, and keeps what was typed in
+# it: data, accounts and passwords, logo, extensions, inbox. Launched by the
+# suite-manager through the GitHub API (« Mettre à jour »), or by hand:
+# Actions → Mettre à jour une démo → Run workflow.
+#
+# Refused: demo-core, a version not newer than the demo's, an installed
+# extension missing from the new image. If the update fails, the demo is put
+# back as it was, in its former version.
+# Not « Créer une démo » again: that one rewrites the prospect and the logo.
+# The server: the same server_host and server_host_key as at the creation.
+# Keep the version in step with suitecrm-devkit in composer.json.
+name: Mettre à jour une démo
+
+on:
+  workflow_dispatch:
+    inputs:
+      client:
+        description: "Nom du client, comme à la création (ex. Cyclo Simon)"
+        type: string
+        required: true
+      version:
+        description: "Version du core (ex. 0.35.0), vide : la dernière publiée"
+        type: string
+        default: ""
+      server_host:
+        description: "Serveur de la démo (suite-manager), vide : celui de l'environnement demo"
+        type: string
+        default: ""
+      server_host_key:
+        description: "Sa clé publique SSH (suite-manager), avec server_host"
+        type: string
+        default: ""
+
+jobs:
+  update:
+    permissions:
+      contents: read
+    uses: david-grosskost/suitecrm-devkit/.github/workflows/demo-update.yml@v0.47.0
+    with:
+      demo: ${{ inputs.client }}
+      version: ${{ inputs.version }}
+      server_host: ${{ inputs.server_host }}
+      server_host_key: ${{ inputs.server_host_key }}
+    secrets: inherit

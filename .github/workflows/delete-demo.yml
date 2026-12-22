@@ -30,7 +30,7 @@ jobs:
     # To read the repository: demo-delete.yml installs the devkit (dns.sh).
     permissions:
       contents: read
-    uses: david-grosskost/suitecrm-devkit/.github/workflows/demo-delete.yml@v0.46.0
+    uses: david-grosskost/suitecrm-devkit/.github/workflows/demo-delete.yml@v0.47.0
     with:
       demo: ${{ inputs.client }}
       confirm: ${{ inputs.confirm }}
