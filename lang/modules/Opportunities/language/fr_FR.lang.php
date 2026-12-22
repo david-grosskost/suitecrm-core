@@ -1,2 +1,0 @@
-<?php
-$mod_strings['LBL_LIST_OPPORTUNITY_NAME'] = 'LBL_LIST_OPPORTUNITY_NAME';
