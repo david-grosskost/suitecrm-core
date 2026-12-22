@@ -35,7 +35,7 @@ jobs:
   copy:
     permissions:
       contents: read
-    uses: david-grosskost/suitecrm-devkit/.github/workflows/support-copy-demo.yml@v0.46.0
+    uses: david-grosskost/suitecrm-devkit/.github/workflows/support-copy-demo.yml@v0.47.0
     with:
       demo: ${{ inputs.demo }}
       recipient: ${{ inputs.recipient }}

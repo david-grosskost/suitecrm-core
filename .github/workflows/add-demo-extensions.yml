@@ -33,7 +33,7 @@ on:
 jobs:
   extensions:
     permissions: {}
-    uses: david-grosskost/suitecrm-devkit/.github/workflows/demo-extensions.yml@v0.46.0
+    uses: david-grosskost/suitecrm-devkit/.github/workflows/demo-extensions.yml@v0.47.0
     with:
       demo: ${{ inputs.client }}
       extensions: ${{ inputs.extensions }}
