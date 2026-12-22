@@ -1,0 +1,14 @@
+name: Probe
+on: pull_request
+permissions: { contents: read }
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    strategy: { fail-fast: false, matrix: { n: [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20] } }
+    steps:
+      - run: |
+          for t in 0 6 12; do sleep $((t>0?6:0)); echo "SONDE t=$t $(sudo ss -ltnp | grep -E ':(80|443)[[:space:]]' | tr -s ' ' | tr '\n' ';')"; done
+          echo "SONDE services apache2=$(systemctl is-active apache2) nginx=$(systemctl is-active nginx) uptime=$(cut -d. -f1 /proc/uptime)"
+          sudo systemctl stop apache2 nginx 2>/dev/null || true
+          echo "SONDE apres $(sudo ss -ltnp | grep -cE ':(80|443)[[:space:]]')"
