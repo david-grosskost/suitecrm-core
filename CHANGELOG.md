@@ -1,5 +1,22 @@
 # Changelog
 
+## [0.35.0](https://github.com/david-grosskost/suitecrm-core/compare/v0.34.1...v0.35.0) (2026-12-22)
+
+
+### Features
+
+* add the "Ajouter des extensions à une démo" workflow, devkit 0.42 ([#135](https://github.com/david-grosskost/suitecrm-core/issues/135)) ([1833720](https://github.com/david-grosskost/suitecrm-core/commit/18337202926641734bb638f4ba2a8d89bbcb51fd))
+* add the "Autoriser une clé" workflow, on devkit 0.41 ([#134](https://github.com/david-grosskost/suitecrm-core/issues/134)) ([4c57dc6](https://github.com/david-grosskost/suitecrm-core/commit/4c57dc6ee67f09dd9eae0e5106db638208442fdc))
+* add the workflow copying a demo for the support, devkit 0.43 ([#136](https://github.com/david-grosskost/suitecrm-core/issues/136)) ([d9292ce](https://github.com/david-grosskost/suitecrm-core/commit/d9292ce9198d8c44e37a1dfe2e61c8b4ace7dafb))
+* add the workflow updating a demo, devkit 0.47 ([#140](https://github.com/david-grosskost/suitecrm-core/issues/140)) ([e5a6158](https://github.com/david-grosskost/suitecrm-core/commit/e5a61583b404dea254ca0e36c2928ee1cfb7d7e0))
+* configure a demo again for a new prospect password ([#130](https://github.com/david-grosskost/suitecrm-core/issues/130)) ([ea7c660](https://github.com/david-grosskost/suitecrm-core/commit/ea7c66019df9aaaf52e4d4ec39f5d0019e192199))
+
+
+### Bug Fixes
+
+* **deps:** bump the minor-and-patch group with 9 updates ([#132](https://github.com/david-grosskost/suitecrm-core/issues/132)) ([c59b2dd](https://github.com/david-grosskost/suitecrm-core/commit/c59b2dd44f12f57fce4e81178a8e242ec39c38c4))
+* **deps:** update suitecrm-devkit to 0.40 ([#133](https://github.com/david-grosskost/suitecrm-core/issues/133)) ([b7b066a](https://github.com/david-grosskost/suitecrm-core/commit/b7b066a163554666e85a1985f3e37d09da40b349))
+
 ## [0.34.1](https://github.com/david-grosskost/suitecrm-core/compare/v0.34.0...v0.34.1) (2026-12-16)
 
 
