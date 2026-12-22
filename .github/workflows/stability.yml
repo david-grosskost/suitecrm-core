@@ -1,0 +1,33 @@
+# Throwaway: the regression test in a loop, with Chromium's own logs.
+name: Stability
+on: pull_request
+permissions: { contents: read }
+env: { DOCKER_HUB_MIRROR: mirror.gcr.io/ }
+jobs:
+  loop:
+    runs-on: ubuntu-latest
+    timeout-minutes: 28
+    strategy: { fail-fast: false, matrix: { n: [1, 2] } }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+      - run: |
+          echo '{"registry-mirrors": ["https://mirror.gcr.io"]}' | sudo tee /etc/docker/daemon.json >/dev/null; sudo systemctl restart docker
+          git clone -q --depth 1 https://github.com/david-grosskost/reverse-proxy.git "$RUNNER_TEMP/rp"; cd "$RUNNER_TEMP/rp"; make app@install >/dev/null 2>&1
+      - uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962
+        with: { php-version: '8.4', tools: composer, coverage: none }
+      - run: COMPOSER_ROOT_VERSION=dev-main composer install -n --no-progress -q; make app@install >/dev/null 2>&1
+      - run: |
+          c="$(grep '^APP_SLUG=' .env | cut -d= -f2)-app"
+          docker exec -u www-data "$c" sh -c 'cd /usr/local/share/suitecrm; php packages.php install $(php -r "foreach (json_decode(file_get_contents(\"extensions/index.json\"), true) as \$e) echo \$e[\"slug\"], \" \";")' | tail -3
+          make db@seed | tail -1
+      - name: Loop
+        run: |
+          sed -i 's/args=(-e "BASE_URL/args=(-e DEBUG=pw:browser -e "BASE_URL/' vendor/david-grosskost/suitecrm-devkit/.make/scripts/lib.sh
+          mkdir -p out; bad=0; end=$((SECONDS+960))
+          for i in $(seq 1 9); do
+            [ $SECONDS -lt $end ] || break
+            if make test@regression > out/$i.log 2>&1; then r=ok; else r=ECHEC; bad=$((bad+1)); fi
+            echo "PASSAGE $i $r $(grep -oE '[0-9]+ passed.*' out/$i.log) | $(free -m | awk '/Mem/{print "libre " $7 " Mo"}')"
+            [ $r = ok ] || { grep -E '✘|^ +Error:|Received' out/$i.log; grep -iE 'crash|signal|FATAL|exitCode|oom|Check failed|did disconnect' out/$i.log | cut -c1-300 | tail -12; }
+          done
+          echo "ECHECS $bad"; sudo dmesg | grep -iE 'oom|killed|segfault|trap' | tail -5; [ $bad = 0 ]
