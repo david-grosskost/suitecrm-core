@@ -37,7 +37,7 @@ jobs:
     # To read the repository: authorize-key.yml installs the devkit.
     permissions:
       contents: read
-    uses: david-grosskost/suitecrm-devkit/.github/workflows/authorize-key.yml@v0.43.0
+    uses: david-grosskost/suitecrm-devkit/.github/workflows/authorize-key.yml@v0.46.0
     with:
       mode: ${{ inputs.mode }}
       repository: ${{ inputs.repository }}
