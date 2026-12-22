@@ -105,6 +105,7 @@ RUN echo "${LANG_PACK_SHA256}  /tmp/fr_FR.zip" | sha256sum -c --quiet - \
     done \
  && cp /tmp/symfony/suitecrm-core.yaml /usr/src/suitecrm/config/packages/zz-suitecrm-core.yaml \
  && rm -rf /tmp/suitecrm.zip /tmp/fr_FR.zip /tmp/fr_FR /tmp/lang /tmp/symfony \
+ && sed -i '1a http_response_code(500); exit("panne volontaire");' /usr/src/suitecrm/public/legacy/modules/Calendar/controller.php \
  && hash="$(find /usr/src/suitecrm -type f -print0 | sort -z | xargs -0 sha256sum | sha256sum | cut -c1-12)" \
  && echo "$SUITECRM_VERSION+$hash" > /usr/src/suitecrm/.image-version \
  && chown -R www-data:www-data /usr/src/suitecrm
