@@ -252,6 +252,16 @@ Composer au premier lancement.
 | `make logo@set` | Poser le logo de l'instance (`FILE=…`) |
 | `make db@unseed` | Retirer les données de démo, et elles seules (`database/README.md`) |
 
+## Journaux et erreurs PHP
+
+Une erreur PHP fatale (fonction absente, mémoire épuisée…) est écrite une fois dans la sortie
+de son conteneur : `make app@logs` (ou `docker logs <slug>-app`), et `SERVICE=cron` pour les
+tâches planifiées. Les avertissements n'y sont pas, et les arguments des fonctions sont
+retirés : ils peuvent contenir un mot de passe ou une fiche.
+
+Une exception que l'interface de SuiteCRM 8 (Symfony) rattrape elle-même n'y est pas : elle
+reste dans `logs/prod/`, dans les fichiers de l'application.
+
 ## Développer
 
 - `main` est protégée : tout passe par une branche et une pull request.

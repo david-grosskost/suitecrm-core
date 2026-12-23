@@ -43,11 +43,11 @@ SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 ARG SUITECRM_VERSION
 
 # French language pack, matching the SuiteCRM minor version (SourceForge, folder 8.10).
-# Republished in place by its translators (last: 22 December 2026): the build
+# Republished in place by its translators (last: 23 December 2026): the build
 # then fails on the checksum. Check the new zip (only include/, install/,
 # modules/ language files, plus manifest.php, not copied), then update it.
 ARG LANG_PACK_VERSION=8.10
-ARG LANG_PACK_SHA256=400f1a5cb934de3c1f0acec227ba61efd015ad776d3c3757c5459f4432426782
+ARG LANG_PACK_SHA256=3e07f8d4c789a724609a6cc747e68cc0f5af28252eb6611f19c36cfa006ca3a4
 
 # PHP extensions required by SuiteCRM 8 (curl, json, mbstring, xml, openssl are built in)
 COPY --from=php-extension-installer /usr/bin/install-php-extensions /usr/local/bin/
