@@ -35,7 +35,7 @@ jobs:
   update:
     permissions:
       contents: read
-    uses: david-grosskost/suitecrm-devkit/.github/workflows/demo-update.yml@v0.47.0
+    uses: david-grosskost/suitecrm-devkit/.github/workflows/demo-update.yml@v0.48.1
     with:
       demo: ${{ inputs.client }}
       version: ${{ inputs.version }}
