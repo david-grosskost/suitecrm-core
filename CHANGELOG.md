@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.35.1](https://github.com/david-grosskost/suitecrm-core/compare/v0.35.0...v0.35.1) (2026-12-24)
+
+
+### Bug Fixes
+
+* **deps:** update the extensions and suitecrm-devkit to 0.48 ([#144](https://github.com/david-grosskost/suitecrm-core/issues/144)) ([83c5f67](https://github.com/david-grosskost/suitecrm-core/commit/83c5f67220c1a17cc8e1e1fd1f7e5094f359e0dc))
+* log the fatal PHP errors ([#141](https://github.com/david-grosskost/suitecrm-core/issues/141)) ([6835d89](https://github.com/david-grosskost/suitecrm-core/commit/6835d890ce4418992b113b88b58a90d8461a9b19))
+
 ## [0.35.0](https://github.com/david-grosskost/suitecrm-core/compare/v0.34.1...v0.35.0) (2026-12-22)
 
 
