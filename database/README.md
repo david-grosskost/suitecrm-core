@@ -31,9 +31,9 @@ automatiquement. Sur GitHub, **Actions → Seed → Run workflow**, puis choisir
 | Seeders | `core/contacts` | les contacts, et les comptes dont ils dépendent |
 | Count | `200` | 200 comptes générés en plus (`core/volume`), de 0 à 1 500 |
 
-Le serveur est sauvegardé juste avant (étiquette `pre-seed`) : le résumé du workflow donne
-la commande pour revenir en arrière. Refusé pour la prod, sur GitHub comme sur le serveur.
-Plus tard, l'interface commerciale (demo-manager) lancera ce même workflow.
+Le serveur est sauvegardé juste avant (étiquette `pre-seed`), mais **les démos ne sont pas
+dans les sauvegardes** par défaut ([Sauvegardes](https://github.com/david-grosskost/server/blob/main/docs/sauvegardes.md)) :
+pour revenir en arrière, `db@unseed`. Refusé pour la prod, sur GitHub comme sur le serveur.
 
 ### Retirer les données de démo
 

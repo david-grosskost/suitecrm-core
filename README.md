@@ -1,5 +1,8 @@
 # suitecrm-core
 
+Ce dépôt fait partie de [la plateforme SuiteCRM](https://github.com/david-grosskost/suite-manager/blob/main/docs/plateforme.md) :
+la page à lire en premier.
+
 Socle commun des projets SuiteCRM : une image Docker de **SuiteCRM 8** en français
 (Apache, PHP 8.4, pack de langue fr_FR), avec MariaDB et le cron, servie derrière le
 [reverse-proxy](https://github.com/david-grosskost/reverse-proxy). Les compléments de
@@ -7,11 +10,8 @@ traduction et les formats français viennent de l'extension
 [french-locale](https://github.com/david-grosskost/suitecrm-ext-french-locale), installée
 d'office.
 
-Les projets clients partent de l'image publiée par ce dépôt :
-
-```dockerfile
-FROM ghcr.io/david-grosskost/suitecrm-core:0.1.0
-```
+Les projets clients partent de l'image publiée par ce dépôt
+([Image de base des projets clients](#image-de-base-des-projets-clients)).
 
 ## Prérequis
 
@@ -109,7 +109,7 @@ sont des paquets Composer de type `suitecrm-extension`.
   récente est mise à jour au démarrage, sans désinstallation : elle garde ses données,
   et son `database/install.php` ne tourne pas à nouveau (suitecrm-devkit).
 - **Nouvelle instance** : les extensions de `extra.suitecrm.required-extensions` de
-  `composer.json` (aujourd'hui `upstream-fixes`, les correctifs de SuiteCRM lui-même, et
+  `composer.json` (`upstream-fixes`, les correctifs de SuiteCRM lui-même, et
   `french-locale`, la langue et les formats français) sont installées d'office à
   l'installation, par `suitecrm-install`, avant que les préférences de l'administrateur
   soient alignées sur la configuration. Un administrateur peut les désinstaller ensuite.
@@ -160,8 +160,7 @@ make logo@set FILE=/f/projects/cyclo-simon.png
   passe **à usage unique** est généré et affiché : SuiteCRM demande d'en choisir un
   autre à la première connexion (celui d'un prospect).
 - **`user@password-hash`** donne l'empreinte d'un mot de passe, sans le mot de passe
-  lui-même : c'est elle qu'on met dans le secret GitHub `SALES_PASSWORD_HASH`, pour
-  que le commercial ait le même mot de passe sur toutes les démos.
+  lui-même. Pour le commercial des démos, le Suite Manager s'en charge (ci-dessous).
 - **`logo@set`** pose le logo de l'instance, comme **Administration › Paramètres
   système** : une image PNG, JPEG ou GIF de 2 Mo au plus. Sous Git Bash, le disque `F:`
   s'écrit `/f/`. SuiteCRM vérifie l'image et la réenregistre, puis le cache des images
@@ -173,16 +172,21 @@ sur le serveur.
 
 ## Démos pour un client
 
-Dans GitHub, **Actions › Créer une démo › Run workflow** : le nom du client, les
+Le **Suite Manager** crée et suit les démos
+([Les démos](https://github.com/david-grosskost/suite-manager/blob/main/docs/demos.md)). Il lance
+les workflows ci-dessous, qu'on peut aussi lancer à la main.
+
+**Actions › Créer une démo › Run workflow** : le nom du client, les
 extensions, le prospect, l'adresse du logo, les données de démo ou non. « Cyclo Simon »
 donne `https://demo-cyclo-simon.david-grosskost.fr`, sur le VPS de l'environnement `demo`,
 avec la dernière version publiée (ou le tag choisi dans « Use workflow from »).
 
-- **Le commercial** y a un compte administrateur, le même partout : son mot de passe
-  n'est écrit nulle part, seule son empreinte est dans le secret `SALES_PASSWORD_HASH`
-  (`make user@password-hash`). Son nom et son adresse : variables `SALES_FIRST_NAME`,
-  `SALES_LAST_NAME`, `SALES_EMAIL` du dépôt.
-- **Le prospect** a un mot de passe à usage unique, gardé sur le serveur, à lui transmettre :
+- **Le commercial** y a un compte administrateur, le même partout. Il se règle dans le Suite
+  Manager (**Projets › Configuration › Compte commercial des démos**), qui écrit l'empreinte
+  du mot de passe dans le secret `SALES_PASSWORD_HASH`, et le reste dans les variables
+  `SALES_FIRST_NAME`, `SALES_LAST_NAME`, `SALES_EMAIL` du dépôt.
+- **Le prospect** a un mot de passe à usage unique. Le Suite Manager l'affiche une fois. Démo
+  créée à la main : il est gardé sur le serveur, à lui transmettre :
 
   ```bash
   sudo -u deploy bash /srv/suitecrm/demo-cyclo-simon/server.sh prospect
@@ -196,6 +200,9 @@ avec la dernière version publiée (ou le tag choisi dans « Use workflow from �
 - **Ajouter des extensions**, sans rien changer d'autre : **Actions › Ajouter des
   extensions à une démo** (ou « Ajouter des extensions » du suite-manager). Seulement celles
   de l'image de la démo ; ni mot de passe, ni logo, ni données ne changent.
+- **Mettre à jour**, sans perdre ce qui a été saisi : **Actions › Mettre à jour une démo**,
+  vers une version plus récente. En cas d'échec, la démo est remise comme avant. Jamais
+  `demo-core`, que chaque release met à jour.
 - **Une démo en local**, avec ce que le prospect a saisi, pour reproduire un problème :
   `make app@install DATA=demo DEMO=atelier-martin` (« Installer en local » du suite-manager
   donne la commande complète, serveur compris). Workflow « Copie d'une démo pour le
@@ -248,9 +255,11 @@ Composer au premier lancement.
 | `make test@smoke` | SuiteCRM répond et l'administrateur peut se connecter |
 | `make composer@update` | Mettre à jour les dépendances (`PACKAGES=…`) |
 | `make user@create` | Créer ou mettre à jour un administrateur (voir ci-dessus) |
-| `make user@password-hash` | Empreinte d'un mot de passe, pour un secret GitHub |
+| `make user@password-hash` | Empreinte d'un mot de passe |
 | `make logo@set` | Poser le logo de l'instance (`FILE=…`) |
-| `make db@unseed` | Retirer les données de démo, et elles seules (`database/README.md`) |
+| `make db@seed` / `db@unseed` | Charger les données de démo ; les retirer, et elles seules (`database/README.md`) |
+| `make test@regression` | Parcourir les écrans principaux de l'instance locale |
+| `make i18n@missing` | Lister les libellés encore en anglais (`lang/README.md`) |
 
 ## Journaux et erreurs PHP
 
@@ -269,10 +278,17 @@ reste dans `logs/prod/`, dans les fichiers de l'application.
 - Commits et titres de PR en [Conventional Commits](https://www.conventionalcommits.org/)
   (`feat: …`, `fix: …`), vérifiés par les hooks Git et la CI.
 - Merge en **squash** : le titre de la PR devient le message du commit sur `main`.
-- La CI (`make quality@lint`, `make quality@stan`) doit être verte pour merger.
+- La CI doit être verte pour merger : format des commits, `make quality@lint`,
+  `make quality@stan` et test de régression sur une instance neuve.
 
 ## Releases
 
 [release-please](https://github.com/googleapis/release-please) tient à jour une PR
 de release (version et `CHANGELOG.md`) à partir des commits. La merger crée le tag,
-la release GitHub et publie l'image `ghcr.io/david-grosskost/suitecrm-core:<version>`.
+la release GitHub, publie l'image `ghcr.io/david-grosskost/suitecrm-core:<version>`, puis
+déploie cette version sur `demo-core`.
+
+Chaque lundi, deux contrôles de sécurité : **Scan** cherche les failles connues dans l'image
+de la dernière release, **ZAP** regarde `demo-core` de l'extérieur. Un échec envoie un e-mail.
+GitHub suspend ces tâches après 60 jours sans activité dans le dépôt : les réactiver dans
+**Actions**.
