@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.35.2](https://github.com/david-grosskost/suitecrm-core/compare/v0.35.1...v0.35.2) (2026-12-31)
+
+
+### Bug Fixes
+
+* **deps:** bump composer/semver from 3.6.0 to 3.6.2 in the minor-and-patch group across 1 directory ([#145](https://github.com/david-grosskost/suitecrm-core/issues/145)) ([c081295](https://github.com/david-grosskost/suitecrm-core/commit/c0812959681e7626b36f0b8c8385d0033d3de7e4))
+* **deps:** bump david-grosskost/suitecrm-ext-upstream-fixes from 0.2.2 to 0.2.3 in the minor-and-patch group ([#148](https://github.com/david-grosskost/suitecrm-core/issues/148)) ([c0251e9](https://github.com/david-grosskost/suitecrm-core/commit/c0251e9b5f88a91069ebde967ead1c4746330149))
+
 ## [0.35.1](https://github.com/david-grosskost/suitecrm-core/compare/v0.35.0...v0.35.1) (2026-12-24)
 
 
