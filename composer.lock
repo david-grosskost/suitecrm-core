@@ -353,23 +353,23 @@
         },
         {
             "name": "david-grosskost/suitecrm-ext-upstream-fixes",
-            "version": "v0.2.2",
+            "version": "v0.2.3",
             "source": {
                 "type": "git",
                 "url": "https://github.com/david-grosskost/suitecrm-ext-upstream-fixes",
-                "reference": "328e3cb784c4327dd1f16de3ab56477f516f5ae1"
+                "reference": "8902afeb5ef8cb456bd1c93eed50f89fd41122f0"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/david-grosskost/suitecrm-ext-upstream-fixes/zipball/328e3cb784c4327dd1f16de3ab56477f516f5ae1",
-                "reference": "328e3cb784c4327dd1f16de3ab56477f516f5ae1",
+                "url": "https://api.github.com/repos/david-grosskost/suitecrm-ext-upstream-fixes/zipball/8902afeb5ef8cb456bd1c93eed50f89fd41122f0",
+                "reference": "8902afeb5ef8cb456bd1c93eed50f89fd41122f0",
                 "shasum": ""
             },
             "require": {
                 "php": ">=8.4"
             },
             "require-dev": {
-                "david-grosskost/suitecrm-devkit": "^0.39"
+                "david-grosskost/suitecrm-devkit": "^0.45"
             },
             "type": "suitecrm-extension",
             "autoload-dev": {
@@ -382,7 +382,7 @@
                 "proprietary"
             ],
             "description": "Correctifs de bugs de SuiteCRM, en attendant leur correction dans SuiteCRM.",
-            "time": "2026-12-16T12:12:23+00:00"
+            "time": "2026-12-24T14:54:41+00:00"
         },
         {
             "name": "fakerphp/faker",
